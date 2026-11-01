@@ -280,12 +280,12 @@ export const fetchProjectsFromSupabase = async (): Promise<Project[] | null> => 
     );
     const mappedProjects = ensureLatestAiraniManeInProjects(rawMappedProjects);
 
-    // Check if Casa Sylva or Airani Mane in Supabase needed upgrading (e.g., had old Unsplash URLs, local /assets/aistudio/ paths, or fewer photos)
+    // Check if Casa Sylva, Airani Mane, Casa Verde, or Indus Villa in Supabase needed upgrading (e.g., had old Unsplash URLs, local /assets/aistudio/ paths, or fewer photos)
     if (!isAutoSyncingPortfolio) {
       isAutoSyncingPortfolio = true;
       (async () => {
         try {
-          for (const pid of ['casa-sylva', 'airani-mane']) {
+          for (const pid of ['casa-sylva', 'airani-mane', 'casa-verde', 'indus-villa']) {
             const dbRow = projectRows.find((r: any) => r.id === pid);
             const dbPhotos = photosByProject[pid] || [];
             const targetProj = mappedProjects.find(p => p.id === pid) || PROJECTS_DATA.find(p => p.id === pid);

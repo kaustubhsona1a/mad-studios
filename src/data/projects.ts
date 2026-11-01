@@ -15,6 +15,7 @@ export interface FloorPlanLevel {
   spaces: string[];
   dimensionsSummary: string;
   keyFeatures: string[];
+  imageUrl?: string;
 }
 
 export interface ProjectDossier {
@@ -202,53 +203,85 @@ export const PROJECTS_DATA: Project[] = [
     location: 'Lonavala, Maharashtra',
     pageNumber: '03',
     catalogIndex: 3,
-    highlight: '5-Bedroom Luxury Weekend Retreat with Regulation Court & Sky Bar',
+    highlight: 'Tri-Level Luxury Weekend Estate with Regulation Pickleball Court, Pool Gazebo & Sky Bar Terrace',
     hasDossier: true,
     dossierId: 'indus-villa',
+    imageUrl: 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/01-twilight-front-elevation-pickleball-court-hero.jpg',
     dossier: {
       statusTag: 'COMPLETED — PRIVATE ESTATE',
       location: 'Sadapur, Lonavala, Maharashtra.',
       projectType: 'Private Luxury Villa',
-      configuration: '5 Bedroom Estate',
+      configuration: '4 Bedroom Tri-Level Estate + AV Room & Sky Bar',
       plotArea: '505 SQM',
-      builtUpArea: '436 SQM',
-      timeline: 'Completed 2025',
-      status: 'Handed Over & Lived In',
-      scopeOfWork: ['Architecture', 'Landscape Design', 'Turnkey Interiors'],
-      description: 'INDUS VILLA 8 & 9 is a serene 5-BHK weekend estate designed to celebrate the crisp hill air of Lonavala. Combining board-formed concrete, teak louvers, and warm sandstone, the villa features an open living veranda opening to a private pool, a regulation pickleball court, and an upper sky bar for entertaining.',
-      quote: 'Where contemporary architecture meets the calm of Lonavala’s landscape.',
+      builtUpArea: '436 SQM (4,690 Sq. Ft.)',
+      timeline: '2025 - 2026',
+      status: 'Completed & Handed Over',
+      scopeOfWork: ['Architectural Design', 'Facade & Massing Concept', 'Landscape & Pickleball Court', 'Turnkey Interiors'],
+      description: 'INDUS VILLA 8 & 9 is a tri-level luxury weekend retreat in Lonavala conceived through a 6-stage architectural massing evolution: starting from a clean Basic Volume, stratified into Horizontal Layers, carved with Void & Openings, articulated by Vertical Elements, enriched with Material Zoning, and crowned by a cantilevered Roof Element. The ground floor pairs a regulation Pickleball Court, Swimming Pool, and Gazebo with an open Living & Dining Pavilion, while the upper levels house private bedroom suites with a swing alcove and a second-floor AV Room, Bar Area, and panoramic Terrace 2 connected by a feature spiral staircase.',
+      quote: 'Where contemporary tectonic layering meets the calm of Lonavala’s hillside.',
       stampTagline: 'BUILT FOR TODAY, DESIGNED FOR TOMORROW.',
-      currentStageNote: 'Fully completed and handed over to private client.',
+      currentStageNote: 'Completed across architectural structure, facade cladding, pickleball court, and turnkey interiors.',
       designConcept: {
-        title: 'Indoor-Outdoor Synthesis',
+        title: '6-Stage Facade Concept & Tectonic Evolution',
         points: [
-          { title: 'Open-Air Living Veranda', desc: 'Sliding glass pocket doors connect the main living room directly with the garden pool deck.' },
-          { title: 'Timber Shading Louvers', desc: 'Custom vertical teak battens filter morning sun and ensure bedroom privacy.' },
-          { title: 'Sky Entertainment Lounge', desc: 'Second floor entertainment room and bar opening onto a spacious open-air party terrace.' }
+          { title: '1. Basic Volume & 2. Horizontal Layers', desc: 'Clean tri-level structural massing stratified by crisp horizontal floor-slab bands across Ground, First, and Second floors.' },
+          { title: '3. Void & Openings', desc: 'Deep recessed double-height glazing bays and corner cutouts carve natural daylight and cross-ventilation into the core.' },
+          { title: '4. Vertical Elements & 5. Material Zoning', desc: 'Sculptural vertical piers and louvers contrast warm terracotta/corten accents, textured stone cladding, and crisp white frames.' },
+          { title: '6. Cantilevered Roof Element', desc: 'A dramatic overhanging flat roof canopy with warm timber soffits crowns the second-floor sky bar and open terrace.' }
         ]
       },
       floorPlans: [
         {
           id: 'ground',
-          label: 'Ground Level',
-          sublabel: 'Courts, Pool & Social Veranda',
-          spaces: ['Entrance Foyer', 'Open Living & Dining Pavilion', 'Chef’s Kitchen', 'Guest Suite 1', 'Swimming Pool & Sun Deck', 'Private Regulation Court'],
-          dimensionsSummary: '210 SQM Footprint',
-          keyFeatures: ['Private sports court', 'Direct pool access from living lounge']
+          label: 'Ground Floor',
+          sublabel: 'Pickleball Court, Swimming Pool, Gazebo & Social Living Pavilion',
+          imageUrl: 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/06-ground-floor-plan-pickleball-pool-living.jpg',
+          spaces: [
+            'Regulation Pickleball Court & Landscaped Entry Court',
+            'Swimming Pool with Sun Loungers & Poolside Gazebo',
+            'Main Living Area & Central Lounge Pavilion',
+            'Dining Area & Modular Kitchen',
+            'Bedroom 1 (Ground Suite) with En-Suite WC 1 & Shower Area',
+            'Lift Area, Main Staircase Core (Steps 1–21) & Powder Room'
+          ],
+          dimensionsSummary: '185 SQM Ground Plate + Court & Pool Deck',
+          keyFeatures: ['Private regulation Pickleball Court at entry', 'Direct walkout from Living & Dining to Pool & Gazebo', 'Internal passenger lift + 21-step staircase core']
         },
         {
           id: 'first',
-          label: 'First & Second Floors',
-          sublabel: 'Family Quarters & Sky Bar',
-          spaces: ['Master Suite with Dressing Area', 'Three Additional Bedrooms with Balconies', 'Sky Lounge & Cocktail Bar', 'Panoramic Open Terrace'],
-          dimensionsSummary: '226 SQM Upper Plates',
-          keyFeatures: ['Private viewing balconies', 'Bespoke cocktail bar and terrace']
+          label: 'First Floor',
+          sublabel: 'Three En-Suite Bedrooms, Walk-In Wardrobe, Swing Alcove & Terrace 1',
+          imageUrl: 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/07-first-floor-plan-bedroom-suites-terrace.jpg',
+          spaces: [
+            'Bedroom 2 with En-Suite WC 2, Shower Area & Terrace 1 Access',
+            'Bedroom 3 (Master Suite) with Dressing/Study Table, Walk-In Wardrobe, Swing Alcove & En-Suite WC 3',
+            'Bedroom 4 with Private Balcony 2, En-Suite WC 4 & Shower Area',
+            'Common Area Family Lounge with Sofa Seating & Lift Lobby',
+            'Terrace 1 — Expansive Landscaped Front Sit-Out Deck'
+          ],
+          dimensionsSummary: '145 SQM First Floor Plate',
+          keyFeatures: ['Master Suite with dedicated Walk-In Wardrobe & Swing Alcove', 'Expansive front landscaped Terrace 1 overlooking Pickleball Court', 'Private Balcony 2 for rear suite']
+        },
+        {
+          id: 'second',
+          label: 'Second Floor',
+          sublabel: 'AV Room, Sky Bar Counter, Spiral Staircase & Panoramic Terrace 2',
+          imageUrl: 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/08-second-floor-plan-av-room-bar-sky-terrace.jpg',
+          spaces: [
+            'AV Room (Dedicated Home Theatre & Lounge) with Balcony 2, WC 5 & Shower Area',
+            'Bar Area with High-Stool Counter Opening to Sky Deck',
+            'Common Area Lobby, Lift Area & Main Staircase Core',
+            'Guest WC 6 & Shower Area',
+            'Terrace 2 — Panoramic Open-to-Sky Entertainment Deck with Feature Spiral Staircase'
+          ],
+          dimensionsSummary: '106 SQM Second Floor Plate',
+          keyFeatures: ['Dedicated acoustic AV Room & Lounge with private Balcony 2', 'Indoor-outdoor Bar Area serving panoramic Terrace 2', 'Sculptural spiral staircase linking Terrace 1 and Terrace 2']
         }
       ],
       materialPalette: [
-        { name: 'Board-Formed Concrete', category: 'Structure', description: 'Raw, honest textured architectural concrete reflecting timber grain.', color: '#686561' },
-        { name: 'Teak Slatted Louvers', category: 'Exterior Envelope', description: 'Warm vertical battens adding softness to stone and glass surfaces.', color: '#915933' },
-        { name: 'Natural Sandstone Cladding', category: 'Feature Walls', description: 'Warm ochre stone courses quarried in western India.', color: '#BBA588' }
+        { name: 'Terracotta & Corten Feature Frames', category: 'Material Zoning', description: 'Warm rust-toned architectural framing highlighting cantilevered upper volumes.', color: '#9E4B33' },
+        { name: 'Natural Ashlar Stone Cladding', category: 'Facade Piers', description: 'Textured multi-tonal stone courses grounding the vertical piers and entry walls.', color: '#8C8275' },
+        { name: 'Warm Timber Ceiling Soffits', category: 'Roof Element', description: 'Recessed wood-slat soffits with warm cove illumination across overhangs and verandas.', color: '#8A562E' }
       ]
     }
   },
@@ -635,7 +668,7 @@ PROJECTS_DATA.forEach(p => {
 export const ensureLatestAiraniManeInProjects = (list: Project[]): Project[] => {
   let changed = false;
   const updated = list.map(proj => {
-    if (proj.id === 'airani-mane' || proj.id === 'casa-sylva') {
+    if (proj.id === 'airani-mane' || proj.id === 'casa-sylva' || proj.id === 'casa-verde' || proj.id === 'indus-villa') {
       const defaultProj = PROJECTS_DATA.find(p => p.id === proj.id);
       if (!defaultProj) return proj;
 

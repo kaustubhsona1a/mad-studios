@@ -20,9 +20,9 @@ const SUPABASE_STORAGE_BASE =
 
 export const PROJECT_IMAGES: Record<string, string> = {
   // Residential: Bright Daylight Luxury Villas & Estates
-  'casa-verde': 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
+  'casa-verde': `${SUPABASE_STORAGE_BASE}/casa-verde/01-daylight-front-corner-hero-elevation-cascading-terraces.jpg`,
   'michaels-villa': 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85',
-  'indus-villa': 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85',
+  'indus-villa': `${SUPABASE_STORAGE_BASE}/indus-villa/01-twilight-front-elevation-pickleball-court-hero.jpg`,
   'mannat-bungalow': 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=85',
   'shaikh-residency': 'https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1600&q=85',
   'utopia-dream-villas-colony': 'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1600&q=85',
@@ -64,6 +64,7 @@ export const DEFAULT_PHOTO_CATEGORIES: string[] = [
   'Layout Concept',
   'Concept & Material Sheet',
   'Architectural Sketch',
+  'Site Construction',
   'Workspace & Studio'
 ];
 
@@ -157,7 +158,23 @@ const LEGACY_LOCAL_TO_SUPABASE_MAP: Record<string, string> = {
   '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__23__99a30c12.jpg': `${SUPABASE_STORAGE_BASE}/airani-mane/10-detailed-ground-first-floor-furniture-layout-plans.jpg`,
   '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__25__16b9fea8.jpg': `${SUPABASE_STORAGE_BASE}/airani-mane/11-facade-concept-4-stage-massing-courtyard-evolution.jpg`,
   '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__26__25d4ed09.jpg': `${SUPABASE_STORAGE_BASE}/airani-mane/12-layout-concept-zoning-courtyard-as-heart-privacy-layering.jpg`,
-  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__24__2d399cdd.jpg': `${SUPABASE_STORAGE_BASE}/airani-mane/13-spatial-diagrams-courtyard-light-ventilation-flow.jpg`
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__24__2d399cdd.jpg': `${SUPABASE_STORAGE_BASE}/airani-mane/13-spatial-diagrams-courtyard-light-ventilation-flow.jpg`,
+  '/assets/aistudio/WhatsApp_Image_2026-10-14_at_10.57.28_PM_6b8b2bff.jpeg': `${SUPABASE_STORAGE_BASE}/casa-verde/01-daylight-front-corner-hero-elevation-cascading-terraces.jpg`,
+  '/assets/aistudio/WhatsApp_Image_2026-10-14_at_10.57.27_PM_57ecb648.jpeg': `${SUPABASE_STORAGE_BASE}/casa-verde/02-golden-hour-perspective-double-height-glazing-stone-wall.jpg`,
+  '/assets/aistudio/WhatsApp_Image_2026-10-14_at_10.57.28_PM__1__f372bf0f.jpeg': `${SUPABASE_STORAGE_BASE}/casa-verde/03-daylight-side-elevation-stepped-green-terraces-stone-piers.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__6__901465e1.jpg': `${SUPABASE_STORAGE_BASE}/casa-verde/04-casa-verde-annotated-architectural-concept-sketch.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__9__21073924.jpg': `${SUPABASE_STORAGE_BASE}/casa-verde/05-site-construction-plinth-slab-rebar-hillside-context.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__7__260bf82b.jpg': `${SUPABASE_STORAGE_BASE}/casa-verde/06-site-construction-monsoon-plinth-foundation-work.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__8__bb0c44ad.jpg': `${SUPABASE_STORAGE_BASE}/casa-verde/07-site-construction-rcc-plinth-beams-basalt-infill.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__10__ee5025da.jpg': `${SUPABASE_STORAGE_BASE}/casa-verde/08-site-construction-elevated-plinth-monsoon-progress.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__11__b7933c7e.jpg': `${SUPABASE_STORAGE_BASE}/indus-villa/01-twilight-front-elevation-pickleball-court-hero.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__13__9e25ddc6.jpg': `${SUPABASE_STORAGE_BASE}/indus-villa/02-indus-villa-hand-rendered-elevation-sketch.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__17__06dd4e9f.jpg': `${SUPABASE_STORAGE_BASE}/indus-villa/03-facade-concept-6-stage-massing-evolution.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__18__742b43bb.jpg': `${SUPABASE_STORAGE_BASE}/indus-villa/04-complete-architectural-sheet-massing-and-floor-plans.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__12__44ed35d1.jpg': `${SUPABASE_STORAGE_BASE}/indus-villa/05-site-construction-monsoon-structure-scaffolding.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__14__62426cff.jpg': `${SUPABASE_STORAGE_BASE}/indus-villa/06-ground-floor-plan-pickleball-pool-living.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__16__dba6a42d.jpg': `${SUPABASE_STORAGE_BASE}/indus-villa/07-first-floor-plan-bedroom-suites-terrace.jpg`,
+  '/assets/aistudio/Copy_of_2025-26_MAD_STUDIO_SELECTED_WORKS_PORTFOLIO__15__8bc27a92.jpg': `${SUPABASE_STORAGE_BASE}/indus-villa/08-second-floor-plan-av-room-bar-sky-terrace.jpg`
 };
 
 export const normalizeImageLink = (url?: string): string => {
@@ -415,51 +432,198 @@ export const PROJECT_GALLERIES: Record<string, ProjectGalleryImage[]> = {
   ],
   'casa-verde': [
     {
-      url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
-      title: 'Hillside Cascading Architecture',
-      category: 'Exterior'
+      url: `${SUPABASE_STORAGE_BASE}/casa-verde/01-daylight-front-corner-hero-elevation-cascading-terraces.jpg`,
+      storagePath: 'casa-verde/01-daylight-front-corner-hero-elevation-cascading-terraces.jpg',
+      title: 'Daylight Front-Corner Hero Elevation & Cascading Terraces',
+      category: 'Exterior',
+      isCover: true,
+      sortOrder: 0,
+      fileSizeKB: 234,
+      width: 1408,
+      height: 768,
+      mimeType: 'image/jpeg'
     },
     {
-      url: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85',
-      title: 'Open Living Pavilion & Terrace',
-      category: 'Living Room'
+      url: `${SUPABASE_STORAGE_BASE}/casa-verde/02-golden-hour-perspective-double-height-glazing-stone-wall.jpg`,
+      storagePath: 'casa-verde/02-golden-hour-perspective-double-height-glazing-stone-wall.jpg',
+      title: 'Golden Hour Perspective — Double-Height Glazing & Natural Stone Wall',
+      category: 'Twilight & Night',
+      isCover: false,
+      sortOrder: 1,
+      fileSizeKB: 236,
+      width: 1368,
+      height: 768,
+      mimeType: 'image/jpeg'
     },
     {
-      url: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85',
-      title: 'Mountain View Infinity Pool',
-      category: 'Outdoor & Pool'
+      url: `${SUPABASE_STORAGE_BASE}/casa-verde/03-daylight-side-elevation-stepped-green-terraces-stone-piers.jpg`,
+      storagePath: 'casa-verde/03-daylight-side-elevation-stepped-green-terraces-stone-piers.jpg',
+      title: 'Daylight Side Elevation — Stepped Green Terraces & Stone Piers',
+      category: 'Exterior',
+      isCover: false,
+      sortOrder: 2,
+      fileSizeKB: 244,
+      width: 1408,
+      height: 768,
+      mimeType: 'image/jpeg'
     },
     {
-      url: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=85',
-      title: 'Hillside Bedroom Suite',
-      category: 'Bedroom Suite'
+      url: `${SUPABASE_STORAGE_BASE}/casa-verde/04-casa-verde-annotated-architectural-concept-sketch.jpg`,
+      storagePath: 'casa-verde/04-casa-verde-annotated-architectural-concept-sketch.jpg',
+      title: 'Casa Verde — Annotated Architectural Concept & Facade Callouts Sketch',
+      category: 'Architectural Sketch',
+      isCover: false,
+      sortOrder: 3,
+      fileSizeKB: 5818,
+      width: 1600,
+      height: 1131,
+      mimeType: 'image/jpeg'
     },
     {
-      url: 'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1600&q=85',
-      title: 'Upper Penthouse Sky Deck',
-      category: 'Outdoor & Pool'
+      url: `${SUPABASE_STORAGE_BASE}/casa-verde/05-site-construction-plinth-slab-rebar-hillside-context.jpg`,
+      storagePath: 'casa-verde/05-site-construction-plinth-slab-rebar-hillside-context.jpg',
+      title: 'Site Construction — RCC Plinth Slab & Western Ghats Hillside Context',
+      category: 'Site Construction',
+      isCover: false,
+      sortOrder: 4,
+      fileSizeKB: 494,
+      width: 1080,
+      height: 706,
+      mimeType: 'image/jpeg'
+    },
+    {
+      url: `${SUPABASE_STORAGE_BASE}/casa-verde/06-site-construction-monsoon-plinth-foundation-work.jpg`,
+      storagePath: 'casa-verde/06-site-construction-monsoon-plinth-foundation-work.jpg',
+      title: 'Site Construction — Monsoon Plinth & Foundation Execution',
+      category: 'Site Construction',
+      isCover: false,
+      sortOrder: 5,
+      fileSizeKB: 831,
+      width: 1179,
+      height: 822,
+      mimeType: 'image/jpeg'
+    },
+    {
+      url: `${SUPABASE_STORAGE_BASE}/casa-verde/07-site-construction-rcc-plinth-beams-basalt-infill.jpg`,
+      storagePath: 'casa-verde/07-site-construction-rcc-plinth-beams-basalt-infill.jpg',
+      title: 'Site Construction — RCC Plinth Beams, Shuttering & Basalt Rubble Infill',
+      category: 'Site Construction',
+      isCover: false,
+      sortOrder: 6,
+      fileSizeKB: 1049,
+      width: 828,
+      height: 1472,
+      mimeType: 'image/jpeg'
+    },
+    {
+      url: `${SUPABASE_STORAGE_BASE}/casa-verde/08-site-construction-elevated-plinth-monsoon-progress.jpg`,
+      storagePath: 'casa-verde/08-site-construction-elevated-plinth-monsoon-progress.jpg',
+      title: 'Site Construction — Elevated Plinth & Column Reinforcement Progress',
+      category: 'Site Construction',
+      isCover: false,
+      sortOrder: 7,
+      fileSizeKB: 153,
+      width: 414,
+      height: 552,
+      mimeType: 'image/jpeg'
     }
   ],
   'indus-villa': [
     {
-      url: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85',
-      title: 'Terraced Stone & Wood Envelope',
-      category: 'Exterior'
+      url: `${SUPABASE_STORAGE_BASE}/indus-villa/01-twilight-front-elevation-pickleball-court-hero.jpg`,
+      storagePath: 'indus-villa/01-twilight-front-elevation-pickleball-court-hero.jpg',
+      title: 'Twilight Front Elevation, Pickleball Court & Illuminated Facade — Hero View',
+      category: 'Exterior',
+      isCover: true,
+      sortOrder: 0,
+      fileSizeKB: 4098,
+      width: 1600,
+      height: 1131,
+      mimeType: 'image/jpeg'
     },
     {
-      url: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=85',
-      title: 'Open Living Veranda',
-      category: 'Living Room'
+      url: `${SUPABASE_STORAGE_BASE}/indus-villa/02-indus-villa-hand-rendered-elevation-sketch.jpg`,
+      storagePath: 'indus-villa/02-indus-villa-hand-rendered-elevation-sketch.jpg',
+      title: 'Indus Villa — Hand-Rendered Architectural Elevation Sketch',
+      category: 'Architectural Sketch',
+      isCover: false,
+      sortOrder: 1,
+      fileSizeKB: 4846,
+      width: 1600,
+      height: 1131,
+      mimeType: 'image/jpeg'
     },
     {
-      url: 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1600&q=85',
-      title: 'Sky Lounge & Cocktail Bar',
-      category: 'Dining & Lounge'
+      url: `${SUPABASE_STORAGE_BASE}/indus-villa/03-facade-concept-6-stage-massing-evolution.jpg`,
+      storagePath: 'indus-villa/03-facade-concept-6-stage-massing-evolution.jpg',
+      title: 'Facade Concept — 6-Stage Massing & Tectonic Evolution Diagram',
+      category: 'Facade Concept',
+      isCover: false,
+      sortOrder: 2,
+      fileSizeKB: 1171,
+      width: 800,
+      height: 1280,
+      mimeType: 'image/jpeg'
     },
     {
-      url: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85',
-      title: 'Swimming Pool & Garden Court',
-      category: 'Outdoor & Pool'
+      url: `${SUPABASE_STORAGE_BASE}/indus-villa/04-complete-architectural-sheet-massing-and-floor-plans.jpg`,
+      storagePath: 'indus-villa/04-complete-architectural-sheet-massing-and-floor-plans.jpg',
+      title: 'Complete Architectural Presentation Sheet — Massing Evolution & Master Plans',
+      category: 'Concept & Material Sheet',
+      isCover: false,
+      sortOrder: 3,
+      fileSizeKB: 3719,
+      width: 1600,
+      height: 1131,
+      mimeType: 'image/jpeg'
+    },
+    {
+      url: `${SUPABASE_STORAGE_BASE}/indus-villa/05-site-construction-monsoon-structure-scaffolding.jpg`,
+      storagePath: 'indus-villa/05-site-construction-monsoon-structure-scaffolding.jpg',
+      title: 'Site Construction — Monsoon Structural Frame & Facade Plastering Progress',
+      category: 'Site Construction',
+      isCover: false,
+      sortOrder: 4,
+      fileSizeKB: 1393,
+      width: 1200,
+      height: 1600,
+      mimeType: 'image/jpeg'
+    },
+    {
+      url: `${SUPABASE_STORAGE_BASE}/indus-villa/06-ground-floor-plan-pickleball-pool-living.jpg`,
+      storagePath: 'indus-villa/06-ground-floor-plan-pickleball-pool-living.jpg',
+      title: 'Ground Floor Plan — Pickleball Court, Swimming Pool, Gazebo & Living Pavilion',
+      category: 'Floor Plans',
+      isCover: false,
+      sortOrder: 5,
+      fileSizeKB: 1190,
+      width: 1131,
+      height: 1600,
+      mimeType: 'image/jpeg'
+    },
+    {
+      url: `${SUPABASE_STORAGE_BASE}/indus-villa/07-first-floor-plan-bedroom-suites-terrace.jpg`,
+      storagePath: 'indus-villa/07-first-floor-plan-bedroom-suites-terrace.jpg',
+      title: 'First Floor Plan — Bedrooms 2, 3 & 4, Walk-In Wardrobe, Swing Alcove & Terrace 1',
+      category: 'Floor Plans',
+      isCover: false,
+      sortOrder: 6,
+      fileSizeKB: 420,
+      width: 896,
+      height: 1280,
+      mimeType: 'image/jpeg'
+    },
+    {
+      url: `${SUPABASE_STORAGE_BASE}/indus-villa/08-second-floor-plan-av-room-bar-sky-terrace.jpg`,
+      storagePath: 'indus-villa/08-second-floor-plan-av-room-bar-sky-terrace.jpg',
+      title: 'Second Floor Plan — AV Room, Sky Bar Area, Spiral Staircase & Panoramic Terrace 2',
+      category: 'Floor Plans',
+      isCover: false,
+      sortOrder: 7,
+      fileSizeKB: 456,
+      width: 1004,
+      height: 1280,
+      mimeType: 'image/jpeg'
     }
   ],
   'airani-mane': [
@@ -761,7 +925,7 @@ export const getStoredProjectGalleries = (): Record<string, ProjectGalleryImage[
             });
           }
         });
-        for (const pid of ['airani-mane', 'casa-sylva']) {
+        for (const pid of ['airani-mane', 'casa-sylva', 'casa-verde', 'indus-villa']) {
           const storedList = parsed[pid];
           if (
             Array.isArray(storedList) &&
@@ -830,9 +994,9 @@ export const getProjectGallery = (
   projectId: string,
   projectObj?: { gallery?: ProjectGalleryImage[]; imageUrl?: string }
 ): ProjectGalleryImage[] => {
-  // If this is airani-mane or casa-sylva and projectObj has old Unsplash placeholders or local /assets/aistudio/ paths, prefer the Supabase Storage portfolio images
+  // If this is airani-mane, casa-sylva, casa-verde, or indus-villa and projectObj has old Unsplash placeholders or local /assets/aistudio/ paths, prefer the Supabase Storage portfolio images
   if (
-    (projectId === 'airani-mane' || projectId === 'casa-sylva') &&
+    (projectId === 'airani-mane' || projectId === 'casa-sylva' || projectId === 'casa-verde' || projectId === 'indus-villa') &&
     projectObj?.gallery &&
     projectObj.gallery.length > 0 &&
     (projectObj.gallery.every(g => String(g.url || '').includes('images.unsplash.com')) ||

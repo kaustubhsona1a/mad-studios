@@ -288,7 +288,7 @@ INSERT INTO public.projects (
   '02',
   2,
   'Contemporary 4BHK Cascading Villa with Panoramic Hillside Terraces',
-  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85',
+  'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-verde/01-daylight-front-corner-hero-elevation-cascading-terraces.jpg',
   true,
   'ONGOING — PRIVATE ESTATE',
   'Private Residence',
@@ -343,11 +343,14 @@ DELETE FROM public.project_photos WHERE project_id = 'casa-verde';
 INSERT INTO public.project_photos (
   project_id, image_url, storage_path, title, category, sort_order, is_cover, file_size_kb, width, height, mime_type
 ) VALUES
-  ('casa-verde', 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85', 'casa-verde/01-hillside-cascading-architecture.webp', 'Hillside Cascading Architecture', 'Exterior', 0, true, 175, 1920, 1280, 'image/webp'),
-  ('casa-verde', 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85', 'casa-verde/02-open-living-pavilion-terrace.webp', 'Open Living Pavilion & Terrace', 'Living Room', 1, false, 175, 1920, 1280, 'image/webp'),
-  ('casa-verde', 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85', 'casa-verde/03-mountain-view-infinity-pool.webp', 'Mountain View Infinity Pool', 'Outdoor & Pool', 2, false, 175, 1920, 1280, 'image/webp'),
-  ('casa-verde', 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=85', 'casa-verde/04-hillside-bedroom-suite.webp', 'Hillside Bedroom Suite', 'Bedroom Suite', 3, false, 175, 1920, 1280, 'image/webp'),
-  ('casa-verde', 'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1600&q=85', 'casa-verde/05-upper-penthouse-sky-deck.webp', 'Upper Penthouse Sky Deck', 'Outdoor & Pool', 4, false, 175, 1920, 1280, 'image/webp');
+  ('casa-verde', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-verde/01-daylight-front-corner-hero-elevation-cascading-terraces.jpg', 'casa-verde/01-daylight-front-corner-hero-elevation-cascading-terraces.jpg', 'Daylight Front-Corner Hero Elevation & Cascading Terraces', 'Exterior', 0, true, 234, 1408, 768, 'image/jpeg'),
+  ('casa-verde', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-verde/02-golden-hour-perspective-double-height-glazing-stone-wall.jpg', 'casa-verde/02-golden-hour-perspective-double-height-glazing-stone-wall.jpg', 'Golden Hour Perspective — Double-Height Glazing & Natural Stone Wall', 'Twilight & Night', 1, false, 236, 1368, 768, 'image/jpeg'),
+  ('casa-verde', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-verde/03-daylight-side-elevation-stepped-green-terraces-stone-piers.jpg', 'casa-verde/03-daylight-side-elevation-stepped-green-terraces-stone-piers.jpg', 'Daylight Side Elevation — Stepped Green Terraces & Stone Piers', 'Exterior', 2, false, 244, 1408, 768, 'image/jpeg'),
+  ('casa-verde', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-verde/04-casa-verde-annotated-architectural-concept-sketch.jpg', 'casa-verde/04-casa-verde-annotated-architectural-concept-sketch.jpg', 'Casa Verde — Annotated Architectural Concept & Facade Callouts Sketch', 'Architectural Sketch', 3, false, 5818, 1600, 1131, 'image/jpeg'),
+  ('casa-verde', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-verde/05-site-construction-plinth-slab-rebar-hillside-context.jpg', 'casa-verde/05-site-construction-plinth-slab-rebar-hillside-context.jpg', 'Site Construction — RCC Plinth Slab & Western Ghats Hillside Context', 'Site Construction', 4, false, 494, 1080, 706, 'image/jpeg'),
+  ('casa-verde', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-verde/06-site-construction-monsoon-plinth-foundation-work.jpg', 'casa-verde/06-site-construction-monsoon-plinth-foundation-work.jpg', 'Site Construction — Monsoon Plinth & Foundation Execution', 'Site Construction', 5, false, 831, 1179, 822, 'image/jpeg'),
+  ('casa-verde', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-verde/07-site-construction-rcc-plinth-beams-basalt-infill.jpg', 'casa-verde/07-site-construction-rcc-plinth-beams-basalt-infill.jpg', 'Site Construction — RCC Plinth Beams, Shuttering & Basalt Rubble Infill', 'Site Construction', 6, false, 1049, 828, 1472, 'image/jpeg'),
+  ('casa-verde', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-verde/08-site-construction-elevated-plinth-monsoon-progress.jpg', 'casa-verde/08-site-construction-elevated-plinth-monsoon-progress.jpg', 'Site Construction — Elevated Plinth & Column Reinforcement Progress', 'Site Construction', 7, false, 153, 414, 552, 'image/jpeg');
 
 -- ============================================================================
 -- PROJECT 03: INDUS VILLA 8 & 9 (Lonavala, Maharashtra)
@@ -366,27 +369,27 @@ INSERT INTO public.projects (
   'Lonavala, Maharashtra',
   '03',
   3,
-  '5-Bedroom Luxury Weekend Retreat with Regulation Court & Sky Bar',
-  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85',
+  'Tri-Level Luxury Weekend Estate with Regulation Pickleball Court, Pool Gazebo & Sky Bar Terrace',
+  'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/01-twilight-front-elevation-pickleball-court-hero.jpg',
   true,
   'COMPLETED — PRIVATE ESTATE',
   'Private Luxury Villa',
-  '5 Bedroom Estate',
+  '4 Bedroom Tri-Level Estate + AV Room & Sky Bar',
   '505 SQM',
-  '436 SQM',
+  '436 SQM (4,690 Sq. Ft.)',
   NULL,
   NULL,
   '4,690 Sq. Ft. (436 SQM)',
-  'Completed 2025',
-  'Handed Over & Lived In',
-  '["Architecture","Landscape Design","Turnkey Interiors"]'::jsonb,
-  'INDUS VILLA 8 & 9 is a serene 5-BHK weekend estate designed to celebrate the crisp hill air of Lonavala. Combining board-formed concrete, teak louvers, and warm sandstone, the villa features an open living veranda opening to a private pool, a regulation pickleball court, and an upper sky bar for entertaining.',
-  'Where contemporary architecture meets the calm of Lonavala’s landscape.',
+  '2025 - 2026',
+  'Completed & Handed Over',
+  '["Architectural Design","Facade & Massing Concept","Landscape & Pickleball Court","Turnkey Interiors"]'::jsonb,
+  'INDUS VILLA 8 & 9 is a tri-level luxury weekend retreat in Lonavala conceived through a 6-stage architectural massing evolution: starting from a clean Basic Volume, stratified into Horizontal Layers, carved with Void & Openings, articulated by Vertical Elements, enriched with Material Zoning, and crowned by a cantilevered Roof Element. The ground floor pairs a regulation Pickleball Court, Swimming Pool, and Gazebo with an open Living & Dining Pavilion, while the upper levels house private bedroom suites with a swing alcove and a second-floor AV Room, Bar Area, and panoramic Terrace 2 connected by a feature spiral staircase.',
+  'Where contemporary tectonic layering meets the calm of Lonavala’s hillside.',
   'BUILT FOR TODAY, DESIGNED FOR TOMORROW.',
-  'Fully completed and handed over to private client.',
-  '{"title":"Indoor-Outdoor Synthesis","points":[{"title":"Open-Air Living Veranda","desc":"Sliding glass pocket doors connect the main living room directly with the garden pool deck."},{"title":"Timber Shading Louvers","desc":"Custom vertical teak battens filter morning sun and ensure bedroom privacy."},{"title":"Sky Entertainment Lounge","desc":"Second floor entertainment room and bar opening onto a spacious open-air party terrace."}]}'::jsonb,
-  '[{"id":"ground","label":"Ground Level","sublabel":"Courts, Pool & Social Veranda","spaces":["Entrance Foyer","Open Living & Dining Pavilion","Chef’s Kitchen","Guest Suite 1","Swimming Pool & Sun Deck","Private Regulation Court"],"dimensionsSummary":"210 SQM Footprint","keyFeatures":["Private sports court","Direct pool access from living lounge"]},{"id":"first","label":"First & Second Floors","sublabel":"Family Quarters & Sky Bar","spaces":["Master Suite with Dressing Area","Three Additional Bedrooms with Balconies","Sky Lounge & Cocktail Bar","Panoramic Open Terrace"],"dimensionsSummary":"226 SQM Upper Plates","keyFeatures":["Private viewing balconies","Bespoke cocktail bar and terrace"]}]'::jsonb,
-  '[{"name":"Board-Formed Concrete","category":"Structure","description":"Raw, honest textured architectural concrete reflecting timber grain.","color":"#686561"},{"name":"Teak Slatted Louvers","category":"Exterior Envelope","description":"Warm vertical battens adding softness to stone and glass surfaces.","color":"#915933"},{"name":"Natural Sandstone Cladding","category":"Feature Walls","description":"Warm ochre stone courses quarried in western India.","color":"#BBA588"}]'::jsonb
+  'Completed across architectural structure, facade cladding, pickleball court, and turnkey interiors.',
+  '{"title":"6-Stage Facade Concept & Tectonic Evolution","points":[{"title":"1. Basic Volume & 2. Horizontal Layers","desc":"Clean tri-level structural massing stratified by crisp horizontal floor-slab bands across Ground, First, and Second floors."},{"title":"3. Void & Openings","desc":"Deep recessed double-height glazing bays and corner cutouts carve natural daylight and cross-ventilation into the core."},{"title":"4. Vertical Elements & 5. Material Zoning","desc":"Sculptural vertical piers and louvers contrast warm terracotta/corten accents, textured stone cladding, and crisp white frames."},{"title":"6. Cantilevered Roof Element","desc":"A dramatic overhanging flat roof canopy with warm timber soffits crowns the second-floor sky bar and open terrace."}]}'::jsonb,
+  '[{"id":"ground","label":"Ground Floor","sublabel":"Pickleball Court, Swimming Pool, Gazebo & Social Living Pavilion","imageUrl":"https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/06-ground-floor-plan-pickleball-pool-living.jpg","spaces":["Regulation Pickleball Court & Landscaped Entry Court","Swimming Pool with Sun Loungers & Poolside Gazebo","Main Living Area & Central Lounge Pavilion","Dining Area & Modular Kitchen","Bedroom 1 (Ground Suite) with En-Suite WC 1 & Shower Area","Lift Area, Main Staircase Core (Steps 1–21) & Powder Room"],"dimensionsSummary":"185 SQM Ground Plate + Court & Pool Deck","keyFeatures":["Private regulation Pickleball Court at entry","Direct walkout from Living & Dining to Pool & Gazebo","Internal passenger lift + 21-step staircase core"]},{"id":"first","label":"First Floor","sublabel":"Three En-Suite Bedrooms, Walk-In Wardrobe, Swing Alcove & Terrace 1","imageUrl":"https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/07-first-floor-plan-bedroom-suites-terrace.jpg","spaces":["Bedroom 2 with En-Suite WC 2, Shower Area & Terrace 1 Access","Bedroom 3 (Master Suite) with Dressing/Study Table, Walk-In Wardrobe, Swing Alcove & En-Suite WC 3","Bedroom 4 with Private Balcony 2, En-Suite WC 4 & Shower Area","Common Area Family Lounge with Sofa Seating & Lift Lobby","Terrace 1 — Expansive Landscaped Front Sit-Out Deck"],"dimensionsSummary":"145 SQM First Floor Plate","keyFeatures":["Master Suite with dedicated Walk-In Wardrobe & Swing Alcove","Expansive front landscaped Terrace 1 overlooking Pickleball Court","Private Balcony 2 for rear suite"]},{"id":"second","label":"Second Floor","sublabel":"AV Room, Sky Bar Counter, Spiral Staircase & Panoramic Terrace 2","imageUrl":"https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/08-second-floor-plan-av-room-bar-sky-terrace.jpg","spaces":["AV Room (Dedicated Home Theatre & Lounge) with Balcony 2, WC 5 & Shower Area","Bar Area with High-Stool Counter Opening to Sky Deck","Common Area Lobby, Lift Area & Main Staircase Core","Guest WC 6 & Shower Area","Terrace 2 — Panoramic Open-to-Sky Entertainment Deck with Feature Spiral Staircase"],"dimensionsSummary":"106 SQM Second Floor Plate","keyFeatures":["Dedicated acoustic AV Room & Lounge with private Balcony 2","Indoor-outdoor Bar Area serving panoramic Terrace 2","Sculptural spiral staircase linking Terrace 1 and Terrace 2"]}]'::jsonb,
+  '[{"name":"Terracotta & Corten Feature Frames","category":"Material Zoning","description":"Warm rust-toned architectural framing highlighting cantilevered upper volumes.","color":"#9E4B33"},{"name":"Natural Ashlar Stone Cladding","category":"Facade Piers","description":"Textured multi-tonal stone courses grounding the vertical piers and entry walls.","color":"#8C8275"},{"name":"Warm Timber Ceiling Soffits","category":"Roof Element","description":"Recessed wood-slat soffits with warm cove illumination across overhangs and verandas.","color":"#8A562E"}]'::jsonb
 )
 ON CONFLICT (id) DO UPDATE SET
   title = EXCLUDED.title,
@@ -422,10 +425,14 @@ DELETE FROM public.project_photos WHERE project_id = 'indus-villa';
 INSERT INTO public.project_photos (
   project_id, image_url, storage_path, title, category, sort_order, is_cover, file_size_kb, width, height, mime_type
 ) VALUES
-  ('indus-villa', 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85', 'indus-villa/01-terraced-stone-wood-envelope.webp', 'Terraced Stone & Wood Envelope', 'Exterior', 0, true, 175, 1920, 1280, 'image/webp'),
-  ('indus-villa', 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=85', 'indus-villa/02-open-living-veranda.webp', 'Open Living Veranda', 'Living Room', 1, false, 175, 1920, 1280, 'image/webp'),
-  ('indus-villa', 'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1600&q=85', 'indus-villa/03-sky-lounge-cocktail-bar.webp', 'Sky Lounge & Cocktail Bar', 'Dining & Lounge', 2, false, 175, 1920, 1280, 'image/webp'),
-  ('indus-villa', 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85', 'indus-villa/04-swimming-pool-garden-court.webp', 'Swimming Pool & Garden Court', 'Outdoor & Pool', 3, false, 175, 1920, 1280, 'image/webp');
+  ('indus-villa', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/01-twilight-front-elevation-pickleball-court-hero.jpg', 'indus-villa/01-twilight-front-elevation-pickleball-court-hero.jpg', 'Twilight Front Elevation, Pickleball Court & Illuminated Facade — Hero View', 'Exterior', 0, true, 4098, 1600, 1131, 'image/jpeg'),
+  ('indus-villa', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/02-indus-villa-hand-rendered-elevation-sketch.jpg', 'indus-villa/02-indus-villa-hand-rendered-elevation-sketch.jpg', 'Indus Villa — Hand-Rendered Architectural Elevation Sketch', 'Architectural Sketch', 1, false, 4846, 1600, 1131, 'image/jpeg'),
+  ('indus-villa', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/03-facade-concept-6-stage-massing-evolution.jpg', 'indus-villa/03-facade-concept-6-stage-massing-evolution.jpg', 'Facade Concept — 6-Stage Massing & Tectonic Evolution Diagram', 'Facade Concept', 2, false, 1171, 800, 1280, 'image/jpeg'),
+  ('indus-villa', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/04-complete-architectural-sheet-massing-and-floor-plans.jpg', 'indus-villa/04-complete-architectural-sheet-massing-and-floor-plans.jpg', 'Complete Architectural Presentation Sheet — Massing Evolution & Master Plans', 'Concept & Material Sheet', 3, false, 3719, 1600, 1131, 'image/jpeg'),
+  ('indus-villa', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/05-site-construction-monsoon-structure-scaffolding.jpg', 'indus-villa/05-site-construction-monsoon-structure-scaffolding.jpg', 'Site Construction — Monsoon Structural Frame & Facade Plastering Progress', 'Site Construction', 4, false, 1393, 1200, 1600, 'image/jpeg'),
+  ('indus-villa', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/06-ground-floor-plan-pickleball-pool-living.jpg', 'indus-villa/06-ground-floor-plan-pickleball-pool-living.jpg', 'Ground Floor Plan — Pickleball Court, Swimming Pool, Gazebo & Living Pavilion', 'Floor Plans', 5, false, 1190, 1131, 1600, 'image/jpeg'),
+  ('indus-villa', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/07-first-floor-plan-bedroom-suites-terrace.jpg', 'indus-villa/07-first-floor-plan-bedroom-suites-terrace.jpg', 'First Floor Plan — Bedrooms 2, 3 & 4, Walk-In Wardrobe, Swing Alcove & Terrace 1', 'Floor Plans', 6, false, 420, 896, 1280, 'image/jpeg'),
+  ('indus-villa', 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/indus-villa/08-second-floor-plan-av-room-bar-sky-terrace.jpg', 'indus-villa/08-second-floor-plan-av-room-bar-sky-terrace.jpg', 'Second Floor Plan — AV Room, Sky Bar Area, Spiral Staircase & Panoramic Terrace 2', 'Floor Plans', 7, false, 456, 1004, 1280, 'image/jpeg');
 
 -- ============================================================================
 -- PROJECT 04: AIRANI MANE (Dharwad, Karnataka)

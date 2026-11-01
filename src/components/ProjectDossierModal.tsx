@@ -29,8 +29,11 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
   onSelectProject,
   onOpenConsultation
 }) => {
+  const [activeMediaTab, setActiveMediaTab] = useState<'photos' | 'floorPlans'>('photos');
   const [activePhotoIdx, setActivePhotoIdx] = useState<number>(0);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [activeFloorPlanLevelIdx, setActiveFloorPlanLevelIdx] = useState<number>(0);
+  const [lightboxCustomUrl, setLightboxCustomUrl] = useState<{ url: string; title: string } | null>(null);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
@@ -38,8 +41,11 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
 
   // Reset active photo & lock body scroll reliably
   useEffect(() => {
+    setActiveMediaTab('photos');
     setActivePhotoIdx(0);
     setSelectedCategory('All');
+    setActiveFloorPlanLevelIdx(0);
+    setLightboxCustomUrl(null);
     setFailedImages({});
     if (project) {
       const scrollY = window.scrollY;
@@ -77,27 +83,41 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
 
   const rawGallery: ProjectGalleryImage[] = project ? getProjectGallery(project.id, project) : [];
 
-  // Extract unique categories present in this project's gallery
+  // Separate Photos from Floor Plans so they are presented distinctly
+  const photoOnlyGallery = React.useMemo(() => {
+    const nonPlans = rawGallery.filter(img => (img.category || 'Exterior') !== 'Floor Plans');
+    return nonPlans.length > 0 ? nonPlans : rawGallery;
+  }, [rawGallery]);
+
+  const floorPlanOnlyGallery = React.useMemo(() => {
+    return rawGallery.filter(img => (img.category || '') === 'Floor Plans');
+  }, [rawGallery]);
+
+  // Extract unique categories present in this project's Photos (excluding Floor Plans)
   const galleryCategories = React.useMemo(() => {
     const counts: Record<string, number> = {};
-    rawGallery.forEach(img => {
+    photoOnlyGallery.forEach(img => {
       const cat = img.category || 'Exterior';
       counts[cat] = (counts[cat] || 0) + 1;
     });
     return Object.entries(counts).map(([name, count]) => ({ name, count }));
-  }, [rawGallery]);
+  }, [photoOnlyGallery]);
 
   const gallery: ProjectGalleryImage[] = React.useMemo(() => {
-    if (selectedCategory === 'All') return rawGallery;
-    const filtered = rawGallery.filter(img => (img.category || 'Exterior') === selectedCategory);
-    return filtered.length > 0 ? filtered : rawGallery;
-  }, [rawGallery, selectedCategory]);
+    if (activeMediaTab === 'floorPlans' && floorPlanOnlyGallery.length > 0) {
+      return floorPlanOnlyGallery;
+    }
+    if (selectedCategory === 'All') return photoOnlyGallery;
+    const filtered = photoOnlyGallery.filter(img => (img.category || 'Exterior') === selectedCategory);
+    return filtered.length > 0 ? filtered : photoOnlyGallery;
+  }, [activeMediaTab, floorPlanOnlyGallery, photoOnlyGallery, selectedCategory]);
 
   // Keyboard navigation
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       if (isLightboxOpen) {
         setIsLightboxOpen(false);
+        setLightboxCustomUrl(null);
       } else {
         onClose();
       }
@@ -269,8 +289,50 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
       {/* ========================================================================= */}
       <main className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-20">
         
-        {/* Category Filter Pills (When project has multiple photo categories like Exterior, Floor Plans, Concept, etc.) */}
-        {galleryCategories.length > 1 && (
+        {/* Primary Media Switcher: Separate Photos vs. Floor Plans */}
+        {floorPlanOnlyGallery.length > 0 && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#E8DFD3] pb-3.5">
+            <div className="inline-flex items-center p-1 rounded-full bg-[#F2ECE1] border border-[#E0D5C7]">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveMediaTab('photos');
+                  setActivePhotoIdx(0);
+                }}
+                className={`px-4 py-1.5 rounded-full text-xs font-serif-display uppercase tracking-wider transition-all cursor-pointer ${
+                  activeMediaTab === 'photos'
+                    ? 'bg-[#3E1D23] text-[#FAF8F5] font-semibold shadow-sm'
+                    : 'text-[#574438] hover:text-[#221013]'
+                }`}
+              >
+                Photos ({photoOnlyGallery.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveMediaTab('floorPlans');
+                  setActivePhotoIdx(0);
+                }}
+                className={`px-4 py-1.5 rounded-full text-xs font-serif-display uppercase tracking-wider transition-all cursor-pointer ${
+                  activeMediaTab === 'floorPlans'
+                    ? 'bg-[#3E1D23] text-[#FAF8F5] font-semibold shadow-sm'
+                    : 'text-[#574438] hover:text-[#221013]'
+                }`}
+              >
+                Floor Plans ({floorPlanOnlyGallery.length})
+              </button>
+            </div>
+
+            <span className="text-[11px] font-sans text-[#9E7A4A] uppercase tracking-widest font-medium hidden sm:inline">
+              {activeMediaTab === 'floorPlans'
+                ? 'Architectural Floor Plans & Spatial Drawings'
+                : 'Project Photography & Concept Visuals'}
+            </span>
+          </div>
+        )}
+
+        {/* Sub-filters: Photo Categories when in Photos mode, or Floor Level Selector when in Floor Plans mode */}
+        {activeMediaTab === 'photos' && galleryCategories.length > 1 && (
           <div className="mb-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             <button
               type="button"
@@ -284,7 +346,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
                   : 'bg-[#F2ECE1] text-[#574438] border-[#E0D5C7] hover:border-[#9E7A4A]'
               }`}
             >
-              All ({rawGallery.length})
+              All Photos ({photoOnlyGallery.length})
             </button>
             {galleryCategories.map(cat => (
               <button
@@ -303,6 +365,28 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
                 {cat.name} ({cat.count})
               </button>
             ))}
+          </div>
+        )}
+
+        {activeMediaTab === 'floorPlans' && floorPlanOnlyGallery.length > 1 && (
+          <div className="mb-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            {floorPlanOnlyGallery.map((fp, idx) => {
+              const shortLabel = fp.title.split('—')[0]?.trim() || `Floor Plan ${idx + 1}`;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActivePhotoIdx(idx)}
+                  className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-sans uppercase tracking-wider transition-all cursor-pointer border ${
+                    safeIdx === idx
+                      ? 'bg-[#3E1D23] text-[#FAF8F5] border-[#C5A06B] font-semibold shadow-sm'
+                      : 'bg-[#F2ECE1] text-[#574438] border-[#E0D5C7] hover:border-[#9E7A4A]'
+                  }`}
+                >
+                  {shortLabel}
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -513,6 +597,138 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
             </div>
           )}
 
+          {/* Dedicated Architectural Floor Plans Section (Separate from Photos) */}
+          {((project.dossier?.floorPlans && project.dossier.floorPlans.length > 0) || floorPlanOnlyGallery.length > 0) && (
+            <div className="space-y-6 pt-6 border-t border-[#E8DFD3]">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div className="space-y-1">
+                  <span className="text-[10px] sm:text-[11px] font-sans tracking-[0.2em] text-[#9E7A4A] uppercase font-semibold block">
+                    SPATIAL ARCHITECTURE &amp; DRAWINGS
+                  </span>
+                  <h3 className="font-serif-display text-lg sm:text-xl text-[#221013] uppercase tracking-wide font-medium">
+                    Floor Plans
+                  </h3>
+                </div>
+
+                {/* Floor Level Tabs */}
+                {project.dossier?.floorPlans && project.dossier.floorPlans.length > 1 && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {project.dossier.floorPlans.map((fp, idx) => (
+                      <button
+                        key={fp.id || idx}
+                        type="button"
+                        onClick={() => setActiveFloorPlanLevelIdx(idx)}
+                        className={`px-4 py-1.5 rounded-full text-xs font-serif-display uppercase tracking-wider transition-all cursor-pointer border ${
+                          activeFloorPlanLevelIdx === idx
+                            ? 'bg-[#3E1D23] text-[#FAF8F5] border-[#C5A06B] font-semibold shadow-sm'
+                            : 'bg-[#F2ECE1] text-[#574438] border-[#E0D5C7] hover:border-[#9E7A4A]'
+                        }`}
+                      >
+                        {fp.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {(() => {
+                const levels = project.dossier?.floorPlans || [];
+                const activeLevel = levels[activeFloorPlanLevelIdx] || levels[0];
+                const matchedDrawingUrl =
+                  activeLevel?.imageUrl ||
+                  floorPlanOnlyGallery[activeFloorPlanLevelIdx]?.url ||
+                  floorPlanOnlyGallery[0]?.url;
+                const matchedDrawingTitle =
+                  activeLevel ? `${project.title} — ${activeLevel.label}` : floorPlanOnlyGallery[activeFloorPlanLevelIdx]?.title || 'Floor Plan';
+
+                return (
+                  <div className="rounded-2xl sm:rounded-3xl bg-white border border-[#E8DFD3] shadow-[0_12px_36px_rgba(42,14,19,0.06)] overflow-hidden">
+                    <div className={`grid grid-cols-1 ${matchedDrawingUrl ? 'lg:grid-cols-12' : ''}`}>
+                      {/* Left: Dedicated CAD Floor Plan Drawing Viewer */}
+                      {matchedDrawingUrl && (
+                        <div className="lg:col-span-7 bg-white p-4 sm:p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-[#E8DFD3] relative group">
+                          <img
+                            src={matchedDrawingUrl}
+                            alt={matchedDrawingTitle}
+                            referrerPolicy="no-referrer"
+                            loading="lazy"
+                            onClick={() => {
+                              setLightboxCustomUrl({ url: matchedDrawingUrl, title: matchedDrawingTitle });
+                              setIsLightboxOpen(true);
+                            }}
+                            className="w-full max-h-[520px] object-contain cursor-zoom-in transition-transform duration-500 group-hover:scale-[1.01]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setLightboxCustomUrl({ url: matchedDrawingUrl, title: matchedDrawingTitle });
+                              setIsLightboxOpen(true);
+                            }}
+                            className="mt-3 inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-[#F2ECE1] hover:bg-[#3E1D23] text-[#3E1D23] hover:text-[#FAF8F5] text-xs font-sans font-medium transition-all cursor-pointer border border-[#E0D5C7]"
+                          >
+                            <Maximize2 size={12} />
+                            <span>Inspect Full Floor Plan</span>
+                          </button>
+                        </div>
+                      )}
+
+                      {/* Right: Floor Level Spatial Schedule */}
+                      {activeLevel && (
+                        <div className={`${matchedDrawingUrl ? 'lg:col-span-5' : ''} p-6 sm:p-8 bg-[#FAF8F5]/60 flex flex-col justify-between space-y-6`}>
+                          <div className="space-y-4">
+                            <div className="border-b border-[#E8DFD3] pb-4">
+                              <span className="text-[10px] font-mono-tech uppercase tracking-[0.2em] text-[#9E7A4A] font-semibold block">
+                                LEVEL {String(activeFloorPlanLevelIdx + 1).padStart(2, '0')} · {activeLevel.dimensionsSummary}
+                              </span>
+                              <h4 className="font-serif-display text-xl text-[#221013] uppercase font-semibold mt-1">
+                                {activeLevel.label}
+                              </h4>
+                              <p className="font-sans text-xs sm:text-sm text-[#665346] mt-0.5 font-light">
+                                {activeLevel.sublabel}
+                              </p>
+                            </div>
+
+                            <div className="space-y-2.5">
+                              <span className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#9E7A4A] font-semibold block">
+                                Key Spaces &amp; Zones
+                              </span>
+                              <ul className="space-y-2">
+                                {activeLevel.spaces.map((space, sIdx) => (
+                                  <li key={sIdx} className="flex items-start space-x-2.5 text-xs sm:text-sm text-[#3E1D23]">
+                                    <span className="font-mono-tech text-[11px] text-[#9E7A4A] font-semibold mt-0.5">
+                                      {String(sIdx + 1).padStart(2, '0')}
+                                    </span>
+                                    <span className="font-sans font-light leading-snug">{space}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {activeLevel.keyFeatures && activeLevel.keyFeatures.length > 0 && (
+                              <div className="pt-3 border-t border-[#E8DFD3] space-y-2">
+                                <span className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#9E7A4A] font-semibold block">
+                                  Planning Highlights
+                                </span>
+                                <div className="space-y-1.5">
+                                  {activeLevel.keyFeatures.map((feat, fIdx) => (
+                                    <div key={fIdx} className="flex items-center space-x-2 text-xs text-[#574438]">
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#C5A06B] shrink-0" />
+                                      <span>{feat}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
           {/* Material Palette */}
           {project.dossier?.materialPalette && project.dossier.materialPalette.length > 0 && (
             <div className="space-y-5 pt-4 border-t border-[#E8DFD3]">
@@ -618,10 +834,16 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
       {isLightboxOpen && (
         <div 
           className="fixed inset-0 z-[120] bg-black/95 flex flex-col items-center justify-center p-4 select-none"
-          onClick={() => setIsLightboxOpen(false)}
+          onClick={() => {
+            setIsLightboxOpen(false);
+            setLightboxCustomUrl(null);
+          }}
         >
           <button
-            onClick={() => setIsLightboxOpen(false)}
+            onClick={() => {
+              setIsLightboxOpen(false);
+              setLightboxCustomUrl(null);
+            }}
             className="absolute top-4 right-4 z-30 p-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 transition-all cursor-pointer"
             aria-label="Close fullscreen"
           >
@@ -633,13 +855,19 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={failedImages[currentPhoto.url] ? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=90' : currentPhoto.url}
-              alt={currentPhoto.title}
+              src={
+                lightboxCustomUrl
+                  ? lightboxCustomUrl.url
+                  : failedImages[currentPhoto.url]
+                  ? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=90'
+                  : currentPhoto.url
+              }
+              alt={lightboxCustomUrl ? lightboxCustomUrl.title : currentPhoto.title}
               referrerPolicy="no-referrer"
-              className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-white/20 bg-white/5"
+              className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-white/20 bg-white"
             />
 
-            {gallery.length > 1 && (
+            {!lightboxCustomUrl && gallery.length > 1 && (
               <>
                 <button
                   onClick={handlePrevPhoto}
@@ -661,7 +889,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
 
           <div className="mt-4 text-center">
             <span className="font-serif-display text-base sm:text-lg text-white uppercase block font-medium">
-              {currentPhoto.title}
+              {lightboxCustomUrl ? lightboxCustomUrl.title : currentPhoto.title}
             </span>
             <span className="text-xs font-sans text-[#EBD2AC]">
               {project.title} · {project.location} · {sqFtText}
