@@ -67,55 +67,69 @@ export const PROJECTS_DATA: Project[] = [
     location: 'Siolim, North Goa',
     pageNumber: '01',
     catalogIndex: 1,
-    highlight: 'Signature 3BHK Tropical Villa with Reflection Pool & Pitched Gable Roof',
+    highlight: 'Signature 3BHK Tropical Villa with Steep Charcoal Gable Roof, Stone Block & Vertical Louver Screen',
     hasDossier: true,
     dossierId: 'casa-sylva',
+    imageUrl: 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-sylva/01-twilight-front-elevation-carport-hero-view.jpg',
     dossier: {
-      statusTag: 'ONGOING — PRIVATE ESTATE',
+      statusTag: 'COMPLETED — PRIVATE ESTATE',
       location: 'Siolim, North Goa.',
       projectType: 'Private Holiday Villa',
-      configuration: '3 Bedroom Luxury Villa',
+      configuration: '3 Bedroom Luxury Villa + Recreation Lounge',
       plotArea: '200 SQM',
-      builtUpArea: '210 SQM',
+      builtUpArea: '210 SQM (2,260 Sq. Ft.)',
       timeline: '2025 - 2026',
-      status: 'Exterior & Roof Completed',
-      scopeOfWork: ['Architectural Design', 'Interior Architecture', 'Turnkey Construction'],
-      description: 'CASA SYLVA is designed as a contemporary tropical retreat in North Goa that harmonizes clean architectural forms with natural materials. A restrained palette of regional laterite stone, teak timber, and lime wash, combined with a dramatic steep pitched roof, creates a home that stays cool, embraces monsoon rains, and breathes with the tropical climate.',
-      quote: 'Architecture that welcomes nature inside and ages with grace.',
+      status: 'Completed & Handed Over',
+      scopeOfWork: ['Architectural Design', 'Facade & Roof Concept', 'Interior Architecture', 'Turnkey Construction'],
+      description: 'CASA SYLVA is a contemporary tropical villa in Siolim, North Goa, composed through a five-part architectural equation: a steep charcoal Gable Roof for monsoon protection and strong identity, a natural Stone Block for anchor and solidity, a dark Vertical Screen for privacy and depth, a crisp white Floating Volume for lightness, and a Horizontal Plinth for grounding. Inside, warm teak ceilings, woven rattan lighting, a sculptural spiral staircase, and an upper-level table tennis recreation lounge celebrate effortless Goan indoor-outdoor living.',
+      quote: 'Gable Roof + Stone Block + Vertical Screen + Floating Volume + Horizontal Plinth = Casa Sylva.',
       stampTagline: 'BUILT FOR LIVING, DESIGNED FOR TIMELESSNESS.',
-      currentStageNote: 'Main structural frame and roof completed; interior wood joinery in progress.',
+      currentStageNote: 'Completed across exterior envelope, landscaped carport court, and bespoke teak & rattan interiors.',
       designConcept: {
-        title: 'Tropical Microclimate & Natural Airflow',
+        title: '5-Element Massing Equation & Monsoon Roof Concept',
         points: [
-          { title: 'Steep Pitched Gable Roof', desc: 'Channels heavy coastal monsoon rains while providing high double-height internal ceilings.' },
-          { title: 'Natural Cross-Ventilation', desc: 'Sliding glass walls facing lush gardens capture cool sea breezes throughout the day.' },
-          { title: 'Reflection Pool Courtyard', desc: 'A central turquoise swimming pool naturally cools incoming breezes and reflects afternoon sunlight.' },
-          { title: 'Exposed Laterite Stone', desc: 'Regional Goan reddish-brown laterite adds thermal mass and timeless local character.' }
+          { title: '1. Gable Roof — Strong Identity & Monsoon Protection', desc: 'A steep pitched charcoal roof with warm timber soffits channels heavy Goan rains while creating soaring vaulted interiors.' },
+          { title: '2. Stone Block — Anchor & Solidity', desc: 'Hand-dressed natural stone cladding forms a tactile massing block and jali buffer against the western sun.' },
+          { title: '3. Vertical Screen — Privacy & Depth', desc: 'Dark slatted louvers filter street views, promote cross-ventilation, and cast rhythmic shadows across the facade.' },
+          { title: '4. Floating Volume & Horizontal Plinth', desc: 'Cantilevered white lime-plaster upper bays rest over a grounded stone plinth, sheltered carport, and sunken garden seat.' }
         ]
       },
       floorPlans: [
         {
           id: 'ground',
           label: 'Ground Floor Plan',
-          sublabel: 'Open Living Pavilion & Pool Veranda',
-          spaces: ['Entrance Foyer with Water Feature', 'Double-Height Living Room (6.2 × 5.4m)', 'Dining Veranda & Open Kitchen', 'Ground Floor Guest Bedroom Suite', 'Swimming Pool & Sun Deck', 'Lush Tropical Garden Courtyard'],
-          dimensionsSummary: '115 SQM Built Area',
-          keyFeatures: ['Floor-to-ceiling glass sliding doors', 'Seamless indoor-outdoor pool deck transition', 'Private garden bath']
+          sublabel: 'Carport Court, Living Pavilion & Open Kitchen-Dining',
+          spaces: [
+            'Glass-Canopy Carport & Sunken Outdoor Seating Pit',
+            'Main Living Room with Coffered Timber Ceiling & Backlit Fluted Niche',
+            'Open-Plan Dining Space & Breakfast Island Bar',
+            'Cane & Teak Modular Kitchen with Garden Window',
+            'Sculptural Spiral Staircase Core',
+            'Lush Tropical Perimeter Garden & Planter Plinths'
+          ],
+          dimensionsSummary: '115 SQM Ground Plate',
+          keyFeatures: ['Coffered teak beam ceiling in living room', 'Cane-webbed teak cabinetry & island bar', 'Sunken outdoor conversation court']
         },
         {
           id: 'first',
           label: 'First Floor Plan',
-          sublabel: 'Master Suites & Forest Viewing Terraces',
-          spaces: ['Master Bedroom Suite with Vaulted Ceiling', 'Walk-in Dressing & Luxury Bath', 'Second Bedroom Suite with Private Balcony', 'Open Bridge Overlooking Living Core', 'Shaded Reading Nook'],
-          dimensionsSummary: '95 SQM Built Area',
-          keyFeatures: ['Full-height glazing framing mature coconut palms', 'Private covered balcony overlooking pool']
+          sublabel: 'Vaulted Master Suites & Recreation Lounge',
+          spaces: [
+            'Master Bedroom Suite with Pitched Timber Ceiling & Forest Balcony',
+            'Upper Level Recreation & Table Tennis Lounge with Sectional Sofa',
+            'Two En-Suite Family & Guest Bedrooms',
+            'Cantilevered Planter Balconies Overlooking Street & Palms'
+          ],
+          dimensionsSummary: '95 SQM Upper Plate',
+          keyFeatures: ['Soaring pitched timber ceiling with cove lighting', 'Dedicated indoor table tennis & family lounge', 'Private forest-facing balcony under deep gable overhang']
         }
       ],
       materialPalette: [
-        { name: 'Goan Laterite Stone', category: 'Plinth & Feature Walls', description: 'Hand-cut local reddish stone providing thermal insulation and rustic warmth.', color: '#7E3F30' },
-        { name: 'Natural Teak Wood', category: 'Joinery & Louvers', description: 'Sustainably sourced mature teak with natural matte oil finish.', color: '#966035' },
-        { name: 'Warm Lime Wash Plaster', category: 'Interior & Exterior Walls', description: 'Breathable mineral finish reflecting harsh summer heat.', color: '#EDE6DB' },
-        { name: 'Charcoal Metal Trims', category: 'Roof Fascia & Mullions', description: 'Clean minimal aluminum profiles framing expansive glass windows.', color: '#2C2B2A' }
+        { name: 'Charcoal Pitched Roof & Timber Soffit', category: 'Roof & Overhangs', description: 'Steep weather-resistant dark gable roof lined with warm natural teak soffit boarding.', color: '#2C2B2A' },
+        { name: 'Ashlar Natural Stone Cladding', category: 'Anchor Block & Planters', description: 'Textured multi-tonal natural stone courses anchoring the cantilevered upper volume.', color: '#8C847A' },
+        { name: 'Dark Vertical Louver Screen', category: 'Facade Screening', description: 'Matte charcoal vertical & horizontal slats providing monsoon shade and street privacy.', color: '#232221' },
+        { name: 'Teak Joinery & Woven Rattan', category: 'Interior Millwork', description: 'Handcrafted cane-webbed teak cabinetry, coffered ceiling beams, and artisanal rattan pendants.', color: '#966035' },
+        { name: 'Warm Lime Wash Plaster', category: 'Floating Volume & Walls', description: 'Breathable off-white mineral plaster reflecting harsh tropical heat.', color: '#EDE6DB' }
       ]
     }
   },
@@ -247,53 +261,71 @@ export const PROJECTS_DATA: Project[] = [
     location: 'Dharwad, Karnataka',
     pageNumber: '04',
     catalogIndex: 4,
-    highlight: '4BHK Wire-Cut Clay Brick & Fair-Faced Concrete Courtyard Residence',
+    highlight: '4BHK Exposed Brick, Fair-Faced Concrete & Wooden Louver Courtyard Residence',
     hasDossier: true,
     dossierId: 'airani-mane',
+    imageUrl: 'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/airani-mane/01-daylight-front-elevation-street-context.jpg',
     dossier: {
       statusTag: 'COMPLETED — PRIVATE RESIDENCE',
       location: 'Dharwad, Karnataka.',
       projectType: 'Private Courtyard Home',
-      configuration: '4 Bedroom Family Home',
+      configuration: '4 Bedroom Family Residence',
       plotArea: '300 SQM',
-      builtUpArea: '387 SQM',
-      timeline: 'Completed 2025',
+      builtUpArea: '390 SQM (4,200 Sq. Ft.)',
+      timeline: 'Completed 2025 - 2026',
       status: 'Handed Over & Lived In',
-      scopeOfWork: ['Architectural Design', 'Interior Architecture', 'Turnkey Construction'],
-      description: 'Nestled in Dharwad, AIRANI MANE (meaning Airani House) is a 4BHK family home organized around a sunlit central courtyard. Built with exposed clay brick masonry, fair-faced concrete, and rich timber, the home stays naturally cool in summer and fosters a peaceful, grounded sense of belonging.',
-      quote: 'Make it look different, beautiful, and feel like home.',
+      scopeOfWork: ['Architectural Design', 'Facade & Spatial Concept', 'Interior Architecture', 'Turnkey Execution'],
+      description: 'Nestled in Dharwad, AIRANI MANE is a 4-bedroom courtyard residence conceived through four deliberate architectural moves: breaking and shifting basic volumes to create private zones, introducing a central landscaped courtyard as the heart for light and ventilation, carving strategic openings for daylight and framed views, and achieving street privacy through layered exposed brick, textured concrete, and vertical wooden louvres.',
+      quote: 'Courtyard as heart — privacy through layering, light, and honest materials.',
       stampTagline: 'CRAFTED WITH HONEST MATERIALS.',
-      currentStageNote: 'Fully completed, furnished, and occupied.',
+      currentStageNote: 'Fully completed, landscaped, and occupied.',
       designConcept: {
-        title: 'The Courtyard Heart & Honest Masonry',
+        title: 'Facade & Layout Concept: Courtyard as Heart',
         points: [
-          { title: 'Central Open Courtyard', desc: 'Brings morning light, fresh breezes, and rain directly into the heart of the home.' },
-          { title: 'Exposed Wire-Cut Brickwork', desc: 'Unplastered clay bricks require zero paint and insulate naturally against seasonal heat.' },
-          { title: 'Cast Concrete Portals', desc: 'Fair-faced structural concrete lintels and overhangs frame every garden window.' }
+          { title: '1. Basic Volumes & Zoning', desc: 'Clear separation of public living, central courtyard core, and private family quarters across two levels.' },
+          { title: '2. Break + Shift for Private Zones', desc: 'Stepping and shifting the primary massing blocks to articulate private bedroom suites and shaded recesses.' },
+          { title: '3. Courtyard as Heart for Light + Ventilation', desc: 'A double-height central planted courtyard acts as the thermal and visual heart, drawing daylight and breezes inward.' },
+          { title: '4. Privacy Through Material Layering', desc: 'Adding depth, character, and street privacy using exposed brick walls, cantilevered concrete bays, metal accents, and wooden louvres.' }
         ]
       },
       floorPlans: [
         {
           id: 'ground',
           label: 'Ground Floor Plan',
-          sublabel: 'Courtyard Core & Family Living',
-          spaces: ['Traditional Veranda Entry', 'Central Open Courtyard with Planters', 'Living Room & Pooja Sanctum', 'Family Dining & Kitchen', 'Elder Suite with Courtyard View'],
-          dimensionsSummary: '195 SQM Enclosed Area',
-          keyFeatures: ['Central daylight light well', 'Ventilated clay jali screens']
+          sublabel: 'Courtyard Core, Living Pavilion & Bedroom 1',
+          spaces: [
+            'Covered Car Park & Timber Louver Gate',
+            'Front Tropical Landscape Planter',
+            'Living Room Opening to Central Courtyard',
+            'Central Landscaped Courtyard (Heart of Home)',
+            'Formal Dining Overlooking Courtyard',
+            'Kitchen & Adjoining Utility Yard',
+            'Bedroom 1 with Walk-in Closet & Attached WC/Bath',
+            'Staircase Core & Guest Powder Room'
+          ],
+          dimensionsSummary: '195 SQM Ground Floor Plate',
+          keyFeatures: ['Central open-to-sky planted courtyard', 'Direct visual axis from living & dining to greenery', 'Private ground floor suite with walk-in closet']
         },
         {
           id: 'upper',
           label: 'First Floor Plan',
-          sublabel: 'Private Suites & Verandas',
-          spaces: ['Master Suite with Shaded Balcony', 'Children’s Study & Bedroom', 'Guest Bedroom 4', 'Terrace Garden'],
-          dimensionsSummary: '192 SQM Enclosed Area',
-          keyFeatures: ['Perimeter planters integrated into balconies', 'Cross-ventilated sleeping rooms']
+          sublabel: 'Three En-Suite Family Bedrooms & Courtyard Cutout',
+          spaces: [
+            'Bedroom 2 with Lounge Seating, Walk-in Closet & WC/Bath',
+            'Bedroom 3 with Walk-in Closet & Study Lounge',
+            'Bedroom 4 with Private Sit-Out Balcony & Attached WC/Bath',
+            'Double-Height Void Overlooking Courtyard Below',
+            'Upper Level Powder Room & Circulation Gallery'
+          ],
+          dimensionsSummary: '195 SQM First Floor Plate',
+          keyFeatures: ['Double-height cutout overlooking ground courtyard', 'Private street-facing balcony with planter buffer', 'Dedicated walk-in closets in master suites']
         }
       ],
       materialPalette: [
-        { name: 'Wire-Cut Terracotta Bricks', category: 'Exterior & Interior Walls', description: 'Locally fired clay bricks laid in clean running bond with recessed mortar.', color: '#A85138' },
-        { name: 'Fair-Faced Cast Concrete', category: 'Lintels & Roof Eaves', description: 'Smooth architectural concrete with crisp chamfered edges.', color: '#7E7A75' },
-        { name: 'Honed Kota Stone', category: 'Flooring', description: 'Natural green Kota limestone that remains pleasantly cool underfoot.', color: '#687868' }
+        { name: 'Exposed Brick', category: 'Primary Massing & Walls', description: 'Warm wire-cut clay brickwork laid with recessed joints for timeless texture and thermal mass.', color: '#A85A42' },
+        { name: 'Textured Concrete / Stone', category: 'Cantilevered Bays & Plinth', description: 'Fair-faced architectural concrete volumes paired with dark basalt stone landscape planters.', color: '#8A8680' },
+        { name: 'Metal Accents', category: 'Frames & Canopies', description: 'Crisp matte charcoal metal profiles framing recessed windows and horizontal fascia overhangs.', color: '#2B2B2B' },
+        { name: 'Wooden Louvres / Slats', category: 'Screens & Entrance Gate', description: 'Vertical natural timber slats providing breathable privacy screening, shade, and warm tactility.', color: '#8D5B34' }
       ]
     }
   },
@@ -595,6 +627,60 @@ PROJECTS_DATA.forEach(p => {
     p.gallery = getProjectGallery(p.id, p);
   }
 });
+
+/**
+ * Ensures any cached project list in localStorage upgrades Airani Mane and Casa Sylva
+ * from old Unsplash placeholders to their full categorized portfolio photos and updated dossiers.
+ */
+export const ensureLatestAiraniManeInProjects = (list: Project[]): Project[] => {
+  let changed = false;
+  const updated = list.map(proj => {
+    if (proj.id === 'airani-mane' || proj.id === 'casa-sylva') {
+      const defaultProj = PROJECTS_DATA.find(p => p.id === proj.id);
+      if (!defaultProj) return proj;
+
+      const expectedGallery = getProjectGallery(proj.id);
+      const hasOldCover =
+        !proj.imageUrl ||
+        proj.imageUrl.includes('images.unsplash.com') ||
+        proj.imageUrl.startsWith('/assets/aistudio/');
+      const hasOldGallery =
+        !proj.gallery ||
+        proj.gallery.length < expectedGallery.length ||
+        proj.gallery.every(g => String(g.url || '').includes('images.unsplash.com')) ||
+        proj.gallery.some(g => String(g.url || '').startsWith('/assets/aistudio/'));
+
+      if (hasOldCover || hasOldGallery) {
+        changed = true;
+        // Preserve any extra user-uploaded photos that aren't old Unsplash or local /assets/aistudio/ paths
+        const customUploaded = (proj.gallery || []).filter(
+          g =>
+            g?.url &&
+            !String(g.url).includes('images.unsplash.com') &&
+            !String(g.url).startsWith('/assets/aistudio/') &&
+            !expectedGallery.some(def => def.url === g.url)
+        );
+        const mergedGallery = [...expectedGallery, ...customUploaded];
+        return {
+          ...proj,
+          highlight: defaultProj.highlight,
+          imageUrl: defaultProj.imageUrl,
+          gallery: mergedGallery,
+          dossier: defaultProj.dossier
+        };
+      }
+    }
+    return proj;
+  });
+
+  if (changed && typeof window !== 'undefined') {
+    try {
+      localStorage.setItem('mad_website_projects', JSON.stringify(updated));
+    } catch {}
+  }
+
+  return updated;
+};
 
 export const getProjectSqFt = (project: Project): string => {
   const sqFtMap: Record<string, string> = {

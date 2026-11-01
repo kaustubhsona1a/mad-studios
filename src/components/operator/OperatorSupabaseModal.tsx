@@ -1,17 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import {
   uploadProjectPhotoToSupabase,
-  upsertProjectToSupabase
+  upsertProjectToSupabase,
+  syncPhotoCategoryToSupabase,
+  fetchPhotoCategoriesFromSupabase
 } from '../../lib/supabaseProjectsService';
 import { Project } from '../../data/projects';
-import { getProjectGallery, ProjectGalleryImage } from '../../data/projectImages';
+import {
+  getProjectGallery,
+  ProjectGalleryImage,
+  getStoredPhotoCategories
+} from '../../data/projectImages';
 import {
   UploadCloud,
   X,
   Plus,
   Trash2,
   Star,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Check
 } from 'lucide-react';
 
 interface ProjectPhotosManagerModalProps {
@@ -28,19 +35,66 @@ export const ProjectPhotosManagerModal: React.FC<ProjectPhotosManagerModalProps>
   onShowToast
 }) => {
   const [gallery, setGallery] = useState<ProjectGalleryImage[]>([]);
+  const [photoCategories, setPhotoCategories] = useState<string[]>(getStoredPhotoCategories());
   const [newPhotoUrl, setNewPhotoUrl] = useState('');
   const [newPhotoTitle, setNewPhotoTitle] = useState('');
   const [newPhotoCategory, setNewPhotoCategory] = useState('Exterior');
+  const [isCreatingCategory, setIsCreatingCategory] = useState(false);
+  const [customCategoryName, setCustomCategoryName] = useState('');
+  const [creatingCatForIdx, setCreatingCatForIdx] = useState<number | null>(null);
+  const [customCatForIdxInput, setCustomCatForIdxInput] = useState('');
   const [isUploadingFile, setIsUploadingFile] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
+    const refreshCats = () => setPhotoCategories(getStoredPhotoCategories());
+    window.addEventListener('mad_photo_categories_updated', refreshCats);
+    return () => window.removeEventListener('mad_photo_categories_updated', refreshCats);
+  }, []);
+
+  useEffect(() => {
     if (project) {
-      setGallery(getProjectGallery(project.id, project));
+      const projGallery = getProjectGallery(project.id, project);
+      setGallery(projGallery);
+      const cats = new Set<string>(getStoredPhotoCategories());
+      projGallery.forEach(p => {
+        if (p.category) cats.add(p.category);
+      });
+      setPhotoCategories(Array.from(cats));
+      fetchPhotoCategoriesFromSupabase().then(remoteCats => {
+        const merged = new Set<string>([...remoteCats, ...Array.from(cats)]);
+        setPhotoCategories(Array.from(merged));
+      }).catch(() => {});
     }
   }, [project?.id]);
 
   if (!project) return null;
+
+  const handleCreateCustomCategory = async () => {
+    const cleaned = customCategoryName.trim();
+    if (!cleaned) return;
+    const updated = await syncPhotoCategoryToSupabase(cleaned);
+    setPhotoCategories(updated);
+    setNewPhotoCategory(cleaned);
+    setCustomCategoryName('');
+    setIsCreatingCategory(false);
+    onShowToast(`Created photo category "${cleaned}"`);
+  };
+
+  const handleCreateCategoryForPhotoIdx = async (idx: number) => {
+    const cleaned = customCatForIdxInput.trim();
+    if (!cleaned) return;
+    const updated = await syncPhotoCategoryToSupabase(cleaned);
+    setPhotoCategories(updated);
+    const next = [...gallery];
+    if (next[idx]) {
+      next[idx] = { ...next[idx], category: cleaned };
+      setGallery(next);
+    }
+    setCustomCatForIdxInput('');
+    setCreatingCatForIdx(null);
+    onShowToast(`Assigned new category "${cleaned}"`);
+  };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
@@ -145,7 +199,7 @@ export const ProjectPhotosManagerModal: React.FC<ProjectPhotosManagerModalProps>
 
   return (
     <div className="fixed inset-0 z-[130] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-      <div className="w-full max-w-3xl rounded-2xl bg-[#1C080C] border border-[#C5A06B]/50 text-white shadow-2xl flex flex-col max-h-[90vh] overflow-hidden text-xs">
+      <div className="w-full max-w-4xl rounded-2xl bg-[#1C080C] border border-[#C5A06B]/50 text-white shadow-2xl flex flex-col max-h-[90vh] overflow-hidden text-xs">
         {/* Header */}
         <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-[#240A10]">
           <div>
@@ -158,7 +212,7 @@ export const ProjectPhotosManagerModal: React.FC<ProjectPhotosManagerModalProps>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10"
+            className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -176,28 +230,69 @@ export const ProjectPhotosManagerModal: React.FC<ProjectPhotosManagerModalProps>
                   type="text"
                   value={newPhotoTitle}
                   onChange={(e) => setNewPhotoTitle(e.target.value)}
-                  placeholder="e.g. Main Villa Facade & Pool"
+                  placeholder="e.g. Daylight Front Elevation & Street Context"
                   className="w-full bg-black/40 border border-white/15 rounded-lg p-2 text-xs text-white outline-none focus:border-[#C5A06B]"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] text-[#C5A06B] uppercase font-semibold block mb-1">
-                  Space / Photo Category
-                </label>
-                <select
-                  value={newPhotoCategory}
-                  onChange={(e) => setNewPhotoCategory(e.target.value)}
-                  className="w-full bg-[#140508] border border-white/15 rounded-lg p-2 text-xs text-white outline-none focus:border-[#C5A06B]"
-                >
-                  <option value="Exterior">Exterior</option>
-                  <option value="Living Room">Living Room</option>
-                  <option value="Bedroom Suite">Bedroom Suite</option>
-                  <option value="Courtyard">Courtyard</option>
-                  <option value="Outdoor & Pool">Outdoor &amp; Pool</option>
-                  <option value="Dining & Lounge">Dining &amp; Lounge</option>
-                  <option value="Architectural Details">Architectural Details</option>
-                </select>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-[10px] text-[#C5A06B] uppercase font-semibold">
+                    Space / Photo Category
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setIsCreatingCategory(prev => !prev)}
+                    className="text-[10px] text-[#EBD2AC] hover:text-white flex items-center space-x-1 font-semibold cursor-pointer"
+                  >
+                    <Plus size={11} className="text-[#C5A06B]" />
+                    <span>{isCreatingCategory ? 'Cancel' : '+ New Category'}</span>
+                  </button>
+                </div>
+
+                {!isCreatingCategory ? (
+                  <select
+                    value={newPhotoCategory}
+                    onChange={(e) => {
+                      if (e.target.value === '__CREATE_NEW__') {
+                        setIsCreatingCategory(true);
+                      } else {
+                        setNewPhotoCategory(e.target.value);
+                      }
+                    }}
+                    className="w-full bg-[#140508] border border-white/15 rounded-lg p-2 text-xs text-white outline-none focus:border-[#C5A06B] cursor-pointer"
+                  >
+                    {photoCategories.map(cat => (
+                      <option key={cat} value={cat}>{cat}</option>
+                    ))}
+                    <option value="__CREATE_NEW__">+ Create New Category...</option>
+                  </select>
+                ) : (
+                  <div className="flex items-center space-x-1.5">
+                    <input
+                      type="text"
+                      value={customCategoryName}
+                      onChange={(e) => setCustomCategoryName(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleCreateCustomCategory();
+                        }
+                      }}
+                      placeholder="New category name (e.g. Floor Plans)..."
+                      autoFocus
+                      className="flex-1 bg-black/50 border border-[#C5A06B] rounded-lg p-2 text-xs text-white outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleCreateCustomCategory}
+                      className="px-3 py-2 rounded-lg bg-[#C5A06B] text-[#140508] font-bold uppercase text-[10px] cursor-pointer flex items-center space-x-1"
+                    >
+                      <Check size={12} />
+                      <span>Add</span>
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -254,14 +349,14 @@ export const ProjectPhotosManagerModal: React.FC<ProjectPhotosManagerModalProps>
                     idx === 0 ? 'border-[#C5A06B]' : 'border-white/10'
                   }`}
                 >
-                  <div className="relative h-32 w-full bg-black">
+                  <div className="relative h-36 w-full bg-black">
                     <img
                       src={ph.url}
                       alt={ph.title}
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/75 text-[9px] text-[#EBD2AC] uppercase font-semibold">
-                      {ph.category || 'Site View'}
+                      {ph.category || 'Exterior'}
                     </div>
                     {ph.fileSizeKB && (
                       <div className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-green-300 border border-green-500/30">
@@ -287,6 +382,59 @@ export const ProjectPhotosManagerModal: React.FC<ProjectPhotosManagerModalProps>
                       }}
                       className="w-full bg-white/[0.04] border border-white/10 rounded px-2 py-1 text-[11px] text-white outline-none focus:border-[#C5A06B]"
                     />
+
+                    {creatingCatForIdx === idx ? (
+                      <div className="flex items-center space-x-1">
+                        <input
+                          type="text"
+                          value={customCatForIdxInput}
+                          onChange={(e) => setCustomCatForIdxInput(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              handleCreateCategoryForPhotoIdx(idx);
+                            }
+                          }}
+                          placeholder="New category..."
+                          autoFocus
+                          className="flex-1 bg-black/60 border border-[#C5A06B] rounded px-2 py-1 text-[10px] text-white outline-none"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleCreateCategoryForPhotoIdx(idx)}
+                          className="px-2 py-1 rounded bg-[#C5A06B] text-[#140508] text-[10px] font-bold cursor-pointer"
+                        >
+                          Add
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setCreatingCatForIdx(null)}
+                          className="px-1.5 py-1 rounded bg-white/10 text-white/70 text-[10px] cursor-pointer"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ) : (
+                      <select
+                        value={ph.category || 'Exterior'}
+                        onChange={(e) => {
+                          if (e.target.value === '__CREATE_NEW__') {
+                            setCreatingCatForIdx(idx);
+                            setCustomCatForIdxInput('');
+                          } else {
+                            const next = [...gallery];
+                            next[idx] = { ...next[idx], category: e.target.value };
+                            setGallery(next);
+                          }
+                        }}
+                        className="w-full bg-[#120407] border border-white/10 rounded px-2 py-1 text-[10px] text-[#EBD2AC] outline-none focus:border-[#C5A06B] cursor-pointer"
+                      >
+                        {photoCategories.map(cat => (
+                          <option key={cat} value={cat}>{cat}</option>
+                        ))}
+                        <option value="__CREATE_NEW__">+ Create New Category...</option>
+                      </select>
+                    )}
 
                     <div className="flex items-center justify-between pt-1">
                       {idx !== 0 ? (

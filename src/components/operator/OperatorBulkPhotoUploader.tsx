@@ -1,9 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Project } from '../../data/projects';
-import { getProjectGallery, saveStoredProjectGallery } from '../../data/projectImages';
+import {
+  getProjectGallery,
+  saveStoredProjectGallery,
+  getStoredPhotoCategories
+} from '../../data/projectImages';
 import {
   BulkUploadQueueItem,
-  uploadCompressedBatchToSupabase
+  uploadCompressedBatchToSupabase,
+  syncPhotoCategoryToSupabase,
+  fetchPhotoCategoriesFromSupabase
 } from '../../lib/supabaseProjectsService';
 import {
   compressArchitecturalImage,
@@ -22,7 +28,8 @@ import {
   AlertCircle,
   Sliders,
   FileCheck2,
-  Zap
+  Zap,
+  Plus
 } from 'lucide-react';
 
 interface OperatorBulkPhotoUploaderProps {
@@ -33,17 +40,6 @@ interface OperatorBulkPhotoUploaderProps {
   onProjectsUpdated: (updatedProjects: Project[]) => void;
   onShowToast: (msg: string) => void;
 }
-
-const PHOTO_CATEGORIES = [
-  'Exterior',
-  'Living Room',
-  'Bedroom Suite',
-  'Courtyard',
-  'Outdoor & Pool',
-  'Dining & Lounge',
-  'Workspace & Studio',
-  'Architectural Details'
-];
 
 export const OperatorBulkPhotoUploader: React.FC<OperatorBulkPhotoUploaderProps> = ({
   isOpen,
@@ -64,6 +60,13 @@ export const OperatorBulkPhotoUploader: React.FC<OperatorBulkPhotoUploaderProps>
   const [newProjSqFt, setNewProjSqFt] = useState('5,500 Sq. Ft.');
   const [newProjHighlight, setNewProjHighlight] = useState('');
   const [newProjDescription, setNewProjDescription] = useState('');
+
+  // Dynamic Photo Categories (with ability to create new categories while uploading)
+  const [photoCategories, setPhotoCategories] = useState<string[]>(getStoredPhotoCategories());
+  const [isAddingDefaultCategory, setIsAddingDefaultCategory] = useState(false);
+  const [newDefaultCategoryInput, setNewDefaultCategoryInput] = useState('');
+  const [creatingCategoryForItemId, setCreatingCategoryForItemId] = useState<string | null>(null);
+  const [newItemCategoryInput, setNewItemCategoryInput] = useState('');
 
   // Compression Settings (Exact iOS HEIC + Android 3-Pass Adaptive Pipeline)
   const [targetKB, setTargetKB] = useState<number>(180);
@@ -87,7 +90,15 @@ export const OperatorBulkPhotoUploader: React.FC<OperatorBulkPhotoUploaderProps>
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    const refreshCategories = () => setPhotoCategories(getStoredPhotoCategories());
+    window.addEventListener('mad_photo_categories_updated', refreshCategories);
+    return () => window.removeEventListener('mad_photo_categories_updated', refreshCategories);
+  }, []);
+
+  useEffect(() => {
     if (isOpen) {
+      setPhotoCategories(getStoredPhotoCategories());
+      fetchPhotoCategoriesFromSupabase().then(cats => setPhotoCategories(cats)).catch(() => {});
       if (initialProjectId) {
         setSelectedProjectId(initialProjectId);
       } else if (projects.length > 0 && !projects.some(p => p.id === selectedProjectId)) {
@@ -96,6 +107,30 @@ export const OperatorBulkPhotoUploader: React.FC<OperatorBulkPhotoUploaderProps>
       setUploadResultBanner(null);
     }
   }, [isOpen, initialProjectId]);
+
+  const handleCreateDefaultCategory = async () => {
+    const cleaned = newDefaultCategoryInput.trim();
+    if (!cleaned) return;
+    const updated = await syncPhotoCategoryToSupabase(cleaned);
+    setPhotoCategories(updated);
+    setDefaultCategory(cleaned);
+    setNewDefaultCategoryInput('');
+    setIsAddingDefaultCategory(false);
+    onShowToast(`Added photo category "${cleaned}"`);
+  };
+
+  const handleCreateCategoryForQueueItem = async (itemId: string) => {
+    const cleaned = newItemCategoryInput.trim();
+    if (!cleaned) return;
+    const updated = await syncPhotoCategoryToSupabase(cleaned);
+    setPhotoCategories(updated);
+    setQueue(prev =>
+      prev.map(q => (q.id === itemId ? { ...q, category: cleaned } : q))
+    );
+    setNewItemCategoryInput('');
+    setCreatingCategoryForItemId(null);
+    onShowToast(`Created & assigned category "${cleaned}"`);
+  };
 
   if (!isOpen) return null;
 
@@ -562,18 +597,61 @@ export const OperatorBulkPhotoUploader: React.FC<OperatorBulkPhotoUploaderProps>
                 </div>
 
                 <div>
-                  <label className="text-[10px] text-[#D8C7B5] block mb-1">
-                    Default Space Tag
-                  </label>
-                  <select
-                    value={defaultCategory}
-                    onChange={(e) => setDefaultCategory(e.target.value)}
-                    className="w-full bg-[#120407] border border-white/15 rounded-lg p-2 text-xs text-white outline-none focus:border-[#C5A06B]"
-                  >
-                    {PHOTO_CATEGORIES.map(cat => (
-                      <option key={cat} value={cat}>{cat}</option>
-                    ))}
-                  </select>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[10px] text-[#D8C7B5]">
+                      Default Space Tag
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setIsAddingDefaultCategory(prev => !prev)}
+                      className="text-[10px] text-[#C5A06B] hover:text-[#EBD2AC] flex items-center space-x-0.5 font-semibold cursor-pointer"
+                    >
+                      <Plus size={10} />
+                      <span>{isAddingDefaultCategory ? 'Cancel' : 'New Tag'}</span>
+                    </button>
+                  </div>
+                  {!isAddingDefaultCategory ? (
+                    <select
+                      value={defaultCategory}
+                      onChange={(e) => {
+                        if (e.target.value === '__CREATE_NEW__') {
+                          setIsAddingDefaultCategory(true);
+                        } else {
+                          setDefaultCategory(e.target.value);
+                        }
+                      }}
+                      className="w-full bg-[#120407] border border-white/15 rounded-lg p-2 text-xs text-white outline-none focus:border-[#C5A06B] cursor-pointer"
+                    >
+                      {photoCategories.map(cat => (
+                        <option key={cat} value={cat}>{cat}</option>
+                      ))}
+                      <option value="__CREATE_NEW__">+ Create New Category...</option>
+                    </select>
+                  ) : (
+                    <div className="flex items-center space-x-1">
+                      <input
+                        type="text"
+                        value={newDefaultCategoryInput}
+                        onChange={(e) => setNewDefaultCategoryInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleCreateDefaultCategory();
+                          }
+                        }}
+                        placeholder="Category name..."
+                        autoFocus
+                        className="flex-1 bg-[#120407] border border-[#C5A06B] rounded-lg p-1.5 text-xs text-white outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleCreateDefaultCategory}
+                        className="px-2.5 py-1.5 rounded-lg bg-[#C5A06B] text-[#140508] font-bold text-[10px] uppercase cursor-pointer"
+                      >
+                        Add
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -834,20 +912,59 @@ export const OperatorBulkPhotoUploader: React.FC<OperatorBulkPhotoUploaderProps>
                           className="w-full bg-white/[0.04] border border-white/10 rounded px-2 py-1 text-[11px] text-white outline-none focus:border-[#C5A06B]"
                         />
 
-                        <select
-                          value={item.category}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            setQueue(prev =>
-                              prev.map(q => (q.id === item.id ? { ...q, category: val } : q))
-                            );
-                          }}
-                          className="w-full bg-[#120407] border border-white/10 rounded px-2 py-1 text-[10px] text-[#EBD2AC] outline-none focus:border-[#C5A06B]"
-                        >
-                          {PHOTO_CATEGORIES.map(cat => (
-                            <option key={cat} value={cat}>{cat}</option>
-                          ))}
-                        </select>
+                        {creatingCategoryForItemId === item.id ? (
+                          <div className="flex items-center space-x-1">
+                            <input
+                              type="text"
+                              value={newItemCategoryInput}
+                              onChange={(e) => setNewItemCategoryInput(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                  e.preventDefault();
+                                  handleCreateCategoryForQueueItem(item.id);
+                                }
+                              }}
+                              placeholder="New category..."
+                              autoFocus
+                              className="flex-1 bg-[#120407] border border-[#C5A06B] rounded px-2 py-1 text-[10px] text-white outline-none"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => handleCreateCategoryForQueueItem(item.id)}
+                              className="px-2 py-1 rounded bg-[#C5A06B] text-[#140508] text-[10px] font-bold cursor-pointer"
+                            >
+                              Add
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setCreatingCategoryForItemId(null)}
+                              className="px-1.5 py-1 rounded bg-white/10 text-white/70 text-[10px] cursor-pointer"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        ) : (
+                          <select
+                            value={item.category}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              if (val === '__CREATE_NEW__') {
+                                setCreatingCategoryForItemId(item.id);
+                                setNewItemCategoryInput('');
+                              } else {
+                                setQueue(prev =>
+                                  prev.map(q => (q.id === item.id ? { ...q, category: val } : q))
+                                );
+                              }
+                            }}
+                            className="w-full bg-[#120407] border border-white/10 rounded px-2 py-1 text-[10px] text-[#EBD2AC] outline-none focus:border-[#C5A06B] cursor-pointer"
+                          >
+                            {photoCategories.map(cat => (
+                              <option key={cat} value={cat}>{cat}</option>
+                            ))}
+                            <option value="__CREATE_NEW__">+ Create New Category...</option>
+                          </select>
+                        )}
 
                         <div className="flex items-center justify-between pt-1 border-t border-white/5">
                           <button

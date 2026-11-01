@@ -1,10 +1,13 @@
 import { getSupabaseClient, SUPABASE_STORAGE_BUCKET } from './supabaseClient';
-import { PROJECTS_DATA, Project, getProjectSqFt } from '../data/projects';
+import { PROJECTS_DATA, Project, getProjectSqFt, ensureLatestAiraniManeInProjects } from '../data/projects';
 import {
   getProjectGallery,
   ProjectGalleryImage,
   saveStoredProjectGallery,
-  saveAllStoredProjectGalleries
+  saveAllStoredProjectGalleries,
+  getStoredPhotoCategories,
+  saveStoredPhotoCategories,
+  addCustomPhotoCategory
 } from '../data/projectImages';
 import { compressArchitecturalImage, CompressedImageResult, CompressionOptions } from './imageCompression';
 
@@ -29,6 +32,102 @@ export interface BulkUploadQueueItem {
   uploadedUrl?: string;
   storagePath?: string;
 }
+
+/**
+ * Syncs a newly created custom photo category to Supabase (`public.photo_categories` and `public.studio_settings`)
+ * as well as local storage so it is available everywhere while uploading.
+ */
+export const syncPhotoCategoryToSupabase = async (categoryName: string): Promise<string[]> => {
+  const cleaned = categoryName.trim();
+  if (!cleaned) return getStoredPhotoCategories();
+
+  const updatedCategories = addCustomPhotoCategory(cleaned);
+  const supabase = getSupabaseClient();
+  if (!supabase) return updatedCategories;
+
+  try {
+    // 1. Insert into dedicated public.photo_categories table if present
+    await supabase
+      .from('photo_categories')
+      .upsert(
+        {
+          name: cleaned,
+          sort_order: updatedCategories.indexOf(cleaned) >= 0 ? updatedCategories.indexOf(cleaned) : updatedCategories.length
+        },
+        { onConflict: 'name' }
+      );
+  } catch {
+    // Ignore if table not yet created
+  }
+
+  try {
+    // 2. Also store in studio_settings for universal compatibility
+    await supabase
+      .from('studio_settings')
+      .upsert(
+        {
+          key: 'photo_categories',
+          value: { categories: updatedCategories },
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: 'key' }
+      );
+  } catch {
+    // Ignore if table not yet created
+  }
+
+  return updatedCategories;
+};
+
+/**
+ * Fetches dynamic photo categories from Supabase and merges them with local categories.
+ */
+export const fetchPhotoCategoriesFromSupabase = async (): Promise<string[]> => {
+  const supabase = getSupabaseClient();
+  const localCats = getStoredPhotoCategories();
+  if (!supabase) return localCats;
+
+  const discovered = new Set<string>(localCats);
+
+  try {
+    const { data: catRows } = await supabase
+      .from('photo_categories')
+      .select('name')
+      .order('sort_order', { ascending: true });
+
+    if (Array.isArray(catRows)) {
+      catRows.forEach((r: any) => {
+        if (r?.name && typeof r.name === 'string') {
+          discovered.add(r.name.trim());
+        }
+      });
+    }
+  } catch {
+    // Ignore if photo_categories table doesn't exist yet
+  }
+
+  try {
+    const { data: settingRow } = await supabase
+      .from('studio_settings')
+      .select('value')
+      .eq('key', 'photo_categories')
+      .maybeSingle();
+
+    if (settingRow?.value?.categories && Array.isArray(settingRow.value.categories)) {
+      settingRow.value.categories.forEach((c: any) => {
+        if (typeof c === 'string' && c.trim()) {
+          discovered.add(c.trim());
+        }
+      });
+    }
+  } catch {
+    // Ignore
+  }
+
+  const merged = Array.from(discovered);
+  saveStoredPhotoCategories(merged);
+  return merged;
+};
 
 /**
  * Maps a row from `public.projects` + its `public.project_photos` rows into the frontend `Project` model.
@@ -94,15 +193,39 @@ const mapRowToProject = (row: any, photoRows: any[]): Project => {
   };
 };
 
+let isAutoSyncingPortfolio = false;
+
+/**
+ * Ensures all default and custom photo categories are synced into `public.photo_categories`.
+ */
+const syncAllCategoriesToSupabase = async (categories: string[]) => {
+  const supabase = getSupabaseClient();
+  if (!supabase || categories.length === 0) return;
+  try {
+    const rows = categories.map((name, idx) => ({
+      name: name.trim(),
+      sort_order: idx
+    }));
+    await supabase.from('photo_categories').upsert(rows, { onConflict: 'name' });
+  } catch {
+    // Ignore if table does not exist yet
+  }
+};
+
 /**
  * Fetches all projects and their project-wise photos from Supabase.
- * Automatically updates local cache so the UI stays fast and reactive.
+ * Automatically seeds/updates `casa-sylva`, `airani-mane`, and studio projects in Supabase
+ * so the database and website are always in sync with Supabase Storage URLs.
  */
 export const fetchProjectsFromSupabase = async (): Promise<Project[] | null> => {
   const supabase = getSupabaseClient();
   if (!supabase) return null;
 
   try {
+    // Pull and sync photo categories
+    fetchPhotoCategoriesFromSupabase().catch(() => {});
+    syncAllCategoriesToSupabase(getStoredPhotoCategories()).catch(() => {});
+
     const { data: projectRows, error: projError } = await supabase
       .from('projects')
       .select('*')
@@ -113,8 +236,20 @@ export const fetchProjectsFromSupabase = async (): Promise<Project[] | null> => 
       return null;
     }
 
+    // If `public.projects` is empty (freshly created table), automatically seed all projects & galleries into Supabase!
     if (!projectRows || projectRows.length === 0) {
-      return null;
+      if (!isAutoSyncingPortfolio) {
+        isAutoSyncingPortfolio = true;
+        try {
+          for (const proj of PROJECTS_DATA) {
+            const gallery = getProjectGallery(proj.id, proj);
+            await upsertProjectToSupabase(proj, gallery);
+          }
+        } finally {
+          isAutoSyncingPortfolio = false;
+        }
+      }
+      return PROJECTS_DATA;
     }
 
     const { data: photoRows, error: photoError } = await supabase
@@ -127,16 +262,56 @@ export const fetchProjectsFromSupabase = async (): Promise<Project[] | null> => 
     }
 
     const photosByProject: Record<string, any[]> = {};
+    const discoveredCategories = new Set<string>(getStoredPhotoCategories());
     (photoRows || []).forEach(row => {
       if (!photosByProject[row.project_id]) {
         photosByProject[row.project_id] = [];
       }
       photosByProject[row.project_id].push(row);
+      if (row.category && typeof row.category === 'string') {
+        discoveredCategories.add(row.category.trim());
+      }
     });
+    const allCats = saveStoredPhotoCategories(Array.from(discoveredCategories));
+    syncAllCategoriesToSupabase(allCats).catch(() => {});
 
-    const mappedProjects = projectRows.map(row =>
+    const rawMappedProjects = projectRows.map(row =>
       mapRowToProject(row, photosByProject[row.id] || [])
     );
+    const mappedProjects = ensureLatestAiraniManeInProjects(rawMappedProjects);
+
+    // Check if Casa Sylva or Airani Mane in Supabase needed upgrading (e.g., had old Unsplash URLs, local /assets/aistudio/ paths, or fewer photos)
+    if (!isAutoSyncingPortfolio) {
+      isAutoSyncingPortfolio = true;
+      (async () => {
+        try {
+          for (const pid of ['casa-sylva', 'airani-mane']) {
+            const dbRow = projectRows.find((r: any) => r.id === pid);
+            const dbPhotos = photosByProject[pid] || [];
+            const targetProj = mappedProjects.find(p => p.id === pid) || PROJECTS_DATA.find(p => p.id === pid);
+            if (!targetProj) continue;
+
+            const expectedGallery = getProjectGallery(pid, targetProj);
+            const dbNeedsSupabaseStorageUpgrade =
+              !dbRow ||
+              !dbRow.cover_image_url ||
+              String(dbRow.cover_image_url).includes('images.unsplash.com') ||
+              String(dbRow.cover_image_url).startsWith('/assets/aistudio/') ||
+              dbPhotos.length < expectedGallery.length ||
+              dbPhotos.some((p: any) => String(p.image_url || '').startsWith('/assets/aistudio/')) ||
+              dbPhotos.every((p: any) => String(p.image_url || '').includes('images.unsplash.com'));
+
+            if (dbNeedsSupabaseStorageUpgrade) {
+              await upsertProjectToSupabase(targetProj, expectedGallery);
+            }
+          }
+        } catch (e) {
+          console.warn('Auto portfolio sync notice:', e);
+        } finally {
+          isAutoSyncingPortfolio = false;
+        }
+      })();
+    }
 
     // Sync to localStorage cache for instant rendering across components
     if (typeof window !== 'undefined' && mappedProjects.length > 0) {

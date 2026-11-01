@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { PROJECTS_DATA, Project, getProjectSqFt } from '../data/projects';
+import { PROJECTS_DATA, Project, getProjectSqFt, ensureLatestAiraniManeInProjects } from '../data/projects';
 import { fetchProjectsFromSupabase } from '../lib/supabaseProjectsService';
 import { ArchitecturalVisual } from '../components/ArchitecturalVisual';
-import { MapPin, Sparkles, ArrowUpRight, Compass } from 'lucide-react';
+import { MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
 
 interface SelectedWorksSectionProps {
   onOpenDossier: (project: Project) => void;
@@ -24,7 +24,8 @@ export const SelectedWorksSection: React.FC<SelectedWorksSectionProps> = ({
         if (stored) {
           const parsed = JSON.parse(stored);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            setAllProjects(parsed);
+            const upgraded = ensureLatestAiraniManeInProjects(parsed);
+            setAllProjects(upgraded);
             return;
           }
         }

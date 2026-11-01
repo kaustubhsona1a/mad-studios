@@ -30,14 +30,16 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
   onOpenConsultation
 }) => {
   const [activePhotoIdx, setActivePhotoIdx] = useState<number>(0);
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const overlayRef = useRef<HTMLDivElement>(null);
 
   // Reset active photo & lock body scroll reliably
   useEffect(() => {
     setActivePhotoIdx(0);
+    setSelectedCategory('All');
     setFailedImages({});
     if (project) {
       const scrollY = window.scrollY;
@@ -73,7 +75,23 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
     }
   }, [project?.id]);
 
-  const gallery: ProjectGalleryImage[] = project ? getProjectGallery(project.id, project) : [];
+  const rawGallery: ProjectGalleryImage[] = project ? getProjectGallery(project.id, project) : [];
+
+  // Extract unique categories present in this project's gallery
+  const galleryCategories = React.useMemo(() => {
+    const counts: Record<string, number> = {};
+    rawGallery.forEach(img => {
+      const cat = img.category || 'Exterior';
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+    return Object.entries(counts).map(([name, count]) => ({ name, count }));
+  }, [rawGallery]);
+
+  const gallery: ProjectGalleryImage[] = React.useMemo(() => {
+    if (selectedCategory === 'All') return rawGallery;
+    const filtered = rawGallery.filter(img => (img.category || 'Exterior') === selectedCategory);
+    return filtered.length > 0 ? filtered : rawGallery;
+  }, [rawGallery, selectedCategory]);
 
   // Keyboard navigation
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
@@ -101,11 +119,17 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
 
   if (!project) return null;
 
-  const currentPhoto = gallery[activePhotoIdx] || gallery[0] || {
+  const safeIdx = activePhotoIdx < gallery.length ? activePhotoIdx : 0;
+  const currentPhoto = gallery[safeIdx] || gallery[0] || {
     url: project.imageUrl || 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2400&q=90',
     title: project.title,
     category: 'Site Photo'
   };
+
+  // Detect if current slide is an architectural drawing/plan/concept sheet so it renders uncropped with object-contain
+  const isArchitecturalDrawing = /plan|concept|diagram|sheet|sketch|section|elevation drawing/i.test(
+    `${currentPhoto.category || ''} ${currentPhoto.title || ''}`
+  );
 
   const sqFtText = getProjectSqFt(project);
 
@@ -124,8 +148,8 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
     setActivePhotoIdx(prev => (prev < gallery.length - 1 ? prev + 1 : 0));
   };
 
-  const handleImageError = (index: number) => {
-    setFailedImages(prev => ({ ...prev, [index]: true }));
+  const handleImageError = (urlKey: string) => {
+    setFailedImages(prev => ({ ...prev, [urlKey]: true }));
   };
 
   const categoryLabel = project.category === 'residential' 
@@ -243,19 +267,63 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
       {/* ========================================================================= */}
       {/* 2. MAIN PAGE HERO PHOTO STAGE (Clean, Uncluttered, Maximum Impact) */}
       {/* ========================================================================= */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-20">
+      <main className="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-20">
         
+        {/* Category Filter Pills (When project has multiple photo categories like Exterior, Floor Plans, Concept, etc.) */}
+        {galleryCategories.length > 1 && (
+          <div className="mb-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('All');
+                setActivePhotoIdx(0);
+              }}
+              className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-sans uppercase tracking-wider transition-all cursor-pointer border ${
+                selectedCategory === 'All'
+                  ? 'bg-[#3E1D23] text-[#FAF8F5] border-[#C5A06B] font-semibold shadow-sm'
+                  : 'bg-[#F2ECE1] text-[#574438] border-[#E0D5C7] hover:border-[#9E7A4A]'
+              }`}
+            >
+              All ({rawGallery.length})
+            </button>
+            {galleryCategories.map(cat => (
+              <button
+                key={cat.name}
+                type="button"
+                onClick={() => {
+                  setSelectedCategory(cat.name);
+                  setActivePhotoIdx(0);
+                }}
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-sans uppercase tracking-wider transition-all cursor-pointer border ${
+                  selectedCategory === cat.name
+                    ? 'bg-[#3E1D23] text-[#FAF8F5] border-[#C5A06B] font-semibold shadow-sm'
+                    : 'bg-[#F2ECE1] text-[#574438] border-[#E0D5C7] hover:border-[#9E7A4A]'
+                }`}
+              >
+                {cat.name} ({cat.count})
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Photo Stage: Pristine, cinematic, NO text overlapping the image */}
-        <div className="relative w-full max-h-[76vh] rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-900 border border-[#E8DFD3] shadow-[0_24px_64px_rgba(42,14,19,0.12)] group">
-          
+        <div
+          className={`relative w-full max-h-[76vh] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E8DFD3] shadow-[0_24px_64px_rgba(42,14,19,0.12)] group ${
+            isArchitecturalDrawing ? 'bg-white' : 'bg-neutral-900'
+          }`}
+        >
           <img
-            src={failedImages[activePhotoIdx] ? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=90' : currentPhoto.url}
+            src={failedImages[currentPhoto.url] ? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=90' : currentPhoto.url}
             alt={`${project.title} - ${currentPhoto.title || 'Architectural View'}`}
             referrerPolicy="no-referrer"
             loading="eager"
-            onError={() => handleImageError(activePhotoIdx)}
+            onError={() => handleImageError(currentPhoto.url)}
             onClick={() => setIsLightboxOpen(true)}
-            className="w-full h-[52vh] sm:h-[68vh] lg:h-[72vh] object-cover object-center filter brightness-[0.98] cursor-zoom-in transition-transform duration-700 group-hover:scale-[1.01]"
+            className={`w-full h-[52vh] sm:h-[68vh] lg:h-[72vh] cursor-zoom-in transition-transform duration-700 ${
+              isArchitecturalDrawing
+                ? 'object-contain p-3 sm:p-6 bg-white'
+                : 'object-cover object-center filter brightness-[0.98] group-hover:scale-[1.01]'
+            }`}
           />
 
           {/* Discreet Minimal Arrow Navigation across photos */}
@@ -304,7 +372,7 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
 
           {gallery.length > 1 && (
             <div className="font-mono-tech tracking-wider text-[#9E7A4A] font-semibold">
-              {activePhotoIdx + 1} / {gallery.length}
+              {safeIdx + 1} / {gallery.length}
             </div>
           )}
         </div>
@@ -314,26 +382,31 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
         {/* ========================================================================= */}
         {gallery.length > 1 && (
           <div className="mt-4 flex items-center space-x-2.5 sm:space-x-3.5 overflow-x-auto no-scrollbar py-1">
-            {gallery.map((photo, pIdx) => (
-              <button
-                key={pIdx}
-                onClick={() => setActivePhotoIdx(pIdx)}
-                className={`relative w-20 sm:w-28 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
-                  activePhotoIdx === pIdx 
-                    ? 'border-[#C5A06B] shadow-[0_4px_16px_rgba(197,160,107,0.35)] scale-102 ring-2 ring-[#C5A06B]/30' 
-                    : 'border-[#E8DFD3] opacity-60 hover:opacity-100 hover:border-[#9E7A4A]'
-                }`}
-              >
-                <img 
-                  src={failedImages[pIdx] ? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=70' : photo.url} 
-                  alt={photo.title}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  onError={() => handleImageError(pIdx)}
-                  className="w-full h-full object-cover" 
-                />
-              </button>
-            ))}
+            {gallery.map((photo, pIdx) => {
+              const isThumbDrawing = /plan|concept|diagram|sheet|sketch|section/i.test(
+                `${photo.category || ''} ${photo.title || ''}`
+              );
+              return (
+                <button
+                  key={pIdx}
+                  onClick={() => setActivePhotoIdx(pIdx)}
+                  className={`relative w-20 sm:w-28 aspect-[16/10] rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
+                    safeIdx === pIdx 
+                      ? 'border-[#C5A06B] shadow-[0_4px_16px_rgba(197,160,107,0.35)] scale-102 ring-2 ring-[#C5A06B]/30' 
+                      : 'border-[#E8DFD3] opacity-60 hover:opacity-100 hover:border-[#9E7A4A]'
+                  } ${isThumbDrawing ? 'bg-white' : 'bg-black'}`}
+                >
+                  <img 
+                    src={failedImages[photo.url] ? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=70' : photo.url} 
+                    alt={photo.title}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    onError={() => handleImageError(photo.url)}
+                    className={`w-full h-full ${isThumbDrawing ? 'object-contain p-0.5' : 'object-cover'}`} 
+                  />
+                </button>
+              );
+            })}
           </div>
         )}
 
@@ -413,6 +486,63 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
               <p className="font-sans text-sm sm:text-base text-[#574438] leading-relaxed font-light">
                 {project.dossier.description}
               </p>
+            </div>
+          )}
+
+          {/* Architectural Design Concept Points */}
+          {project.dossier?.designConcept?.points && project.dossier.designConcept.points.length > 0 && (
+            <div className="space-y-5 pt-4 border-t border-[#E8DFD3]">
+              <h3 className="font-serif-display text-lg sm:text-xl text-[#221013] uppercase tracking-wide font-medium">
+                {project.dossier.designConcept.title || 'Spatial & Architectural Concept'}
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {project.dossier.designConcept.points.map((pt, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 rounded-2xl bg-[#F2ECE1]/70 border border-[#E0D5C7] space-y-1.5"
+                  >
+                    <div className="font-serif-display text-sm sm:text-base text-[#221013] uppercase font-semibold">
+                      {pt.title}
+                    </div>
+                    <p className="font-sans text-xs sm:text-sm text-[#574438] leading-relaxed font-light">
+                      {pt.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Material Palette */}
+          {project.dossier?.materialPalette && project.dossier.materialPalette.length > 0 && (
+            <div className="space-y-5 pt-4 border-t border-[#E8DFD3]">
+              <h3 className="font-serif-display text-lg sm:text-xl text-[#221013] uppercase tracking-wide font-medium">
+                Material Palette
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {project.dossier.materialPalette.map((mat, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-2xl bg-white border border-[#E8DFD3] flex items-start space-x-3.5 shadow-2xs"
+                  >
+                    <div
+                      className="w-9 h-9 rounded-xl shrink-0 border border-black/10 shadow-inner mt-0.5"
+                      style={{ backgroundColor: mat.color || '#A64B35' }}
+                    />
+                    <div className="space-y-1 min-w-0">
+                      <span className="text-[10px] font-sans uppercase tracking-wider text-[#9E7A4A] font-semibold block">
+                        {mat.category}
+                      </span>
+                      <h4 className="font-serif-display text-sm text-[#221013] uppercase font-semibold">
+                        {mat.name}
+                      </h4>
+                      <p className="font-sans text-xs text-[#665346] leading-relaxed font-light">
+                        {mat.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
@@ -503,10 +633,10 @@ export const ProjectDossierModal: React.FC<ProjectDossierModalProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={failedImages[activePhotoIdx] ? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=90' : currentPhoto.url}
+              src={failedImages[currentPhoto.url] ? 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=90' : currentPhoto.url}
               alt={currentPhoto.title}
               referrerPolicy="no-referrer"
-              className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-white/20"
+              className="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-white/20 bg-white/5"
             />
 
             {gallery.length > 1 && (

@@ -35,8 +35,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* ========================================================================= */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2400&q=90"
-          alt="Villa in Siolim, North Goa - Modern Architecture by M.A.D Studio"
+          src="https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-sylva/01-twilight-front-elevation-carport-hero-view.jpg"
+          alt="Casa Sylva — Villa in Siolim, North Goa - Modern Architecture by M.A.D Studio"
           referrerPolicy="no-referrer"
           loading="eager"
           className="w-full h-full object-cover object-center filter brightness-[0.96] contrast-[1.04]"

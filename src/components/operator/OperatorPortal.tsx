@@ -15,7 +15,7 @@ import {
   INITIAL_OPERATOR_BOQS, 
   INITIAL_OPERATOR_PLANS
 } from '../../data/operatorInitialData';
-import { PROJECTS_DATA, Project, getProjectSqFt } from '../../data/projects';
+import { PROJECTS_DATA, Project, getProjectSqFt, ensureLatestAiraniManeInProjects } from '../../data/projects';
 import { 
   FounderProfile, 
   TeamMember, 
@@ -149,7 +149,9 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
       setProjects(storedProjects ? JSON.parse(storedProjects) : INITIAL_OPERATOR_PROJECTS);
 
       const storedWebProjects = localStorage.getItem('mad_website_projects');
-      setWebsiteProjects(storedWebProjects ? JSON.parse(storedWebProjects) : PROJECTS_DATA);
+      setWebsiteProjects(
+        storedWebProjects ? ensureLatestAiraniManeInProjects(JSON.parse(storedWebProjects)) : PROJECTS_DATA
+      );
 
       setFounderData(getStoredFounder());
       setTeamMembers(getStoredTeam());
