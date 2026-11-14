@@ -32,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 w-full overflow-hidden border-b ${
           isScrolled
             ? 'bg-[#2A0E13]/95 backdrop-blur-2xl border-[#C5A06B]/35 shadow-[0_12px_40px_rgba(0,0,0,0.65)] py-2 sm:py-3'
-            : 'bg-[#140608]/50 backdrop-blur-md border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.25)] py-2.5 sm:py-3.5'
+            : 'bg-[#18070B] border-[#C5A06B]/25 shadow-[0_4px_20px_rgba(0,0,0,0.35)] py-2.5 sm:py-3.5'
         }`}
       >
         {/* Top Gold Scroll Progress Bar */}

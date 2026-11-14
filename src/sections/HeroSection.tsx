@@ -31,30 +31,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden text-[#F7F2EC] bg-[#120507]"
     >
       {/* ========================================================================= */}
-      {/* FULL-BLEED ARCHITECTURAL PHOTOGRAPH WITH DARKENED UPPER SCRIM */}
+      {/* FULL-BLEED ARCHITECTURAL PHOTOGRAPH STARTING AFTER THE HEADER */}
       {/* ========================================================================= */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      <div className="absolute top-[54px] sm:top-[64px] inset-x-0 bottom-0 z-0 overflow-hidden">
+        {/* Mobile Portrait 9:16 Hero Image */}
+        <img
+          src="https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-sylva/01-mobile-hero-twilight-portrait-9x16.png"
+          alt="Casa Sylva — Villa in Siolim, North Goa - Modern Architecture by M.A.D Studio"
+          referrerPolicy="no-referrer"
+          loading="eager"
+          className="block md:hidden w-full h-full aspect-[9/16] object-cover object-[center_42%] filter brightness-[1.0] contrast-[1.04]"
+        />
+
+        {/* Desktop & Tablet Landscape Hero Image */}
         <img
           src="https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/casa-sylva/01-twilight-front-elevation-carport-hero-view.jpg"
           alt="Casa Sylva — Villa in Siolim, North Goa - Modern Architecture by M.A.D Studio"
           referrerPolicy="no-referrer"
           loading="eager"
-          className="w-full h-full object-cover object-center filter brightness-[0.96] contrast-[1.04]"
+          className="hidden md:block w-full h-full object-cover object-center filter brightness-[1.0] contrast-[1.04]"
         />
 
-        {/* Top-down dark vignette specifically over the text zone for contrast and legibility */}
+        {/* Balanced top-down dark vignette (midpoint between original and lightened) */}
         <div 
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: 'linear-gradient(180deg, rgba(16, 5, 8, 0.94) 0%, rgba(22, 7, 11, 0.82) 35%, rgba(28, 9, 14, 0.52) 60%, rgba(14, 4, 7, 0.2) 80%, rgba(18, 6, 9, 0.88) 100%)'
+            background: 'linear-gradient(180deg, rgba(16, 5, 8, 0.74) 0%, rgba(22, 7, 11, 0.55) 35%, rgba(28, 9, 14, 0.31) 60%, rgba(14, 4, 7, 0.15) 80%, rgba(18, 6, 9, 0.74) 100%)'
           }}
         />
 
-        {/* Left radial gradient to deepen background behind left-aligned text */}
+        {/* Balanced left-side scrim behind the typography */}
         <div 
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: 'linear-gradient(90deg, rgba(14, 4, 7, 0.88) 0%, rgba(18, 6, 9, 0.55) 45%, rgba(0, 0, 0, 0.05) 100%)'
+            background: 'linear-gradient(90deg, rgba(14, 4, 7, 0.70) 0%, rgba(18, 6, 9, 0.38) 45%, rgba(0, 0, 0, 0.04) 100%)'
           }}
         />
 

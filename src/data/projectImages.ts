@@ -111,6 +111,7 @@ export const addCustomPhotoCategory = (newCategory: string): string[] => {
 
 // Maps any legacy local /assets/aistudio/... path to its live Supabase Storage public URL
 const LEGACY_LOCAL_TO_SUPABASE_MAP: Record<string, string> = {
+  '/assets/aistudio/image_0867248f.png': `${SUPABASE_STORAGE_BASE}/casa-sylva/01-mobile-hero-twilight-portrait-9x16.png`,
   '/assets/aistudio/CASA_SYLVA_HERO_RENDER_LANSCAPE_3d1aaccd.jpeg': `${SUPABASE_STORAGE_BASE}/casa-sylva/01-twilight-front-elevation-carport-hero-view.jpg`,
   '/assets/aistudio/CASA_SYLVA_COMPLETED_fad9089c.jpg': `${SUPABASE_STORAGE_BASE}/casa-sylva/02-completed-daylight-front-elevation-stone-volume.jpg`,
   '/assets/aistudio/CASA_SYLVA_COMPLETED_fad9089c.png': `${SUPABASE_STORAGE_BASE}/casa-sylva/02-completed-daylight-front-elevation-stone-volume.jpg`,
