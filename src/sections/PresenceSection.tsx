@@ -23,16 +23,58 @@ export const PresenceSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="border-b border-[#C5A06B]/25 pb-4"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[#C5A06B]/25 pb-4"
         >
           <h2 className="font-serif-display text-2xl sm:text-3xl lg:text-4xl text-white uppercase tracking-wide break-words">
             Where We Build
           </h2>
+          <p className="font-sans text-xs sm:text-sm text-[#D8C7B5] font-light max-w-xl">
+            Bespoke interior design and architecture across Bandra, Lower Parel, Mumbai, Lonavala, Karjat, North Goa, and major Indian cities.
+          </p>
         </motion.div>
 
         {/* Interactive India Map & Selected Region Hub */}
         <div>
           <PresenceMap />
+        </div>
+
+        {/* Primary Local Design Corridors for GEO & Neighborhood Discovery */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="liquid-glass-translucent rounded-2xl p-5 border border-white/12 space-y-2">
+            <span className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#C5A06B] font-semibold block">
+              MUMBAI & BANDRA CORRIDOR
+            </span>
+            <h3 className="font-serif-display text-base sm:text-lg text-white uppercase tracking-wide">
+              Bandra, Lower Parel & South Mumbai
+            </h3>
+            <p className="font-sans text-xs text-[#D8C7B5] leading-relaxed font-light">
+              Luxury apartment interiors, penthouses, restaurants, and corporate offices across Bandra West, Pali Hill, Khar, Worli, Juhu, Goregaon, and Lower Parel.
+            </p>
+          </div>
+
+          <div className="liquid-glass-translucent rounded-2xl p-5 border border-white/12 space-y-2">
+            <span className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#C5A06B] font-semibold block">
+              SAHYADRI HILL CORRIDOR
+            </span>
+            <h3 className="font-serif-display text-base sm:text-lg text-white uppercase tracking-wide">
+              Lonavala & Karjat Estates
+            </h3>
+            <p className="font-sans text-xs text-[#D8C7B5] leading-relaxed font-light">
+              Turnkey hillside villas, gated bungalow colonies, and private weekend retreats in Sadapur, Lonavala, and Karjat with pools and sky decks.
+            </p>
+          </div>
+
+          <div className="liquid-glass-translucent rounded-2xl p-5 border border-white/12 space-y-2">
+            <span className="text-[10px] font-sans uppercase tracking-[0.18em] text-[#C5A06B] font-semibold block">
+              COASTAL DESIGN HUB
+            </span>
+            <h3 className="font-serif-display text-base sm:text-lg text-white uppercase tracking-wide">
+              Siolim, Assagao & Goa
+            </h3>
+            <p className="font-sans text-xs text-[#D8C7B5] leading-relaxed font-light">
+              Climate-built Goan laterite and Burma teak holiday villas, courtyard estates, and coastal dining pavilions across North and South Goa.
+            </p>
+          </div>
         </div>
 
         {/* Key Metrics Banner */}

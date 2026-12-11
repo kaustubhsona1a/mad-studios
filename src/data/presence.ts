@@ -8,10 +8,10 @@ export interface CityPresence {
 }
 
 export const PRESENCE_CITIES: CityPresence[] = [
-  { name: 'Mumbai', state: 'Maharashtra', x: 18, y: 62, activeProjects: ['MAD Studio Office', 'Aggarwals House', 'Espirit Stones', 'Fine Tone Realtors', 'Shaikh’s House', 'Poptates Colaba', 'Minimal Haven'], type: 'Studio Office & Flagship Homes' },
-  { name: 'Karjat', state: 'Maharashtra', x: 20, y: 61, activeProjects: ['Casa Verde (4-Bedroom Villa)'], type: 'Private Weekend Homes' },
-  { name: 'Lonavala', state: 'Maharashtra', x: 20, y: 64, activeProjects: ['Indus Villa 8 & 9', 'Utopia Dream Villas (22-Bungalow Colony)', 'Utopia Dream Villa'], type: 'Hill Retreats & Bungalow Communities' },
-  { name: 'Goa', state: 'Goa', x: 21, y: 72, activeProjects: ['Casa Sylva (Siolim)', 'Michael’s Villa (Mapuca)', 'Mannat Bungalow (Fatorda)', 'Shaikh Residency (Raia)'], type: 'Tropical Holiday Villas' },
+  { name: 'Mumbai', state: 'Maharashtra', x: 18, y: 62, activeProjects: ['M.A.D Studio Office (Lower Parel)', 'Bandra & Pali Hill Bespoke Interiors', 'Aggarwals House', 'Espirit Stones HQ (Goregaon)', 'Fine Tone Realtors', 'Shaikh’s House', 'Poptates Colaba', 'Minimal Haven'], type: 'Studio HQ, Bandra Luxury Interiors, Worli, Khar & Commercial Spaces' },
+  { name: 'Karjat', state: 'Maharashtra', x: 20, y: 61, activeProjects: ['Casa Verde (4-Bedroom Villa)'], type: 'Private Hillside Villas & Weekend Homes' },
+  { name: 'Lonavala', state: 'Maharashtra', x: 20, y: 64, activeProjects: ['Indus Villa 8 & 9 (Sadapur)', 'Utopia Dream Villas (22-Bungalow Colony)', 'Utopia Dream Villa'], type: 'Hill Retreats, Turnkey Villas & Bungalow Communities' },
+  { name: 'Goa', state: 'Goa', x: 21, y: 72, activeProjects: ['Casa Sylva (Siolim)', 'Sol Coastal Kitchen & Bar (Siolim)', 'Michael’s Villa (Mapusa)', 'Mannat Bungalow (Fatorda)', 'Shaikh Residency (Raia)'], type: 'Tropical Holiday Villas & Coastal Hospitality' },
   { name: 'Chalisgaon', state: 'Maharashtra', x: 24, y: 56, activeProjects: ['The Crest Resto-Bar', 'Naveen’s Den 3BHK Home'], type: 'Dining Spaces & Family Homes' },
   { name: 'Ahmedabad', state: 'Gujarat', x: 16, y: 48, activeProjects: ['Modern Commercial & Office Developments'], type: 'Workplaces & Commercial' },
   { name: 'Lucknow', state: 'Uttar Pradesh', x: 42, y: 35, activeProjects: ['Hospitality & Family Living Spaces'], type: 'Restaurants & Homes' },

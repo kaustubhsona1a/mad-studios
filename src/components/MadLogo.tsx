@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 interface MadLogoProps {
   className?: string;
@@ -6,64 +6,85 @@ interface MadLogoProps {
   variant?: 'gold' | 'dark' | 'cream' | 'maroon' | 'maroon-badge';
 }
 
+const OFFICIAL_LOGO_URL =
+  'https://vnesshqdktkncysdwtfa.supabase.co/storage/v1/object/public/project-photos/branding/mad-studio-official-logo.png';
+
 export const MadLogo: React.FC<MadLogoProps> = ({
   className = '',
-  size = 'md',
-  variant = 'gold'
+  size = 'md'
 }) => {
-  const dimensions = {
-    sm: { textMain: 'text-xs sm:text-sm', textSub: 'text-[8px] sm:text-[9px]', px: 'px-3 py-1' },
-    md: { textMain: 'text-sm sm:text-base', textSub: 'text-[9px] sm:text-[10px]', px: 'px-4 py-1.5' },
-    lg: { textMain: 'text-xl sm:text-2xl', textSub: 'text-xs sm:text-sm', px: 'px-6 py-2.5' },
-    xl: { textMain: 'text-2xl sm:text-3xl', textSub: 'text-sm sm:text-base', px: 'px-8 py-3' }
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const sizeClasses = {
+    sm: 'h-9 w-9 sm:h-10 sm:w-10 rounded-lg',
+    md: 'h-11 w-11 sm:h-12 sm:w-12 rounded-xl',
+    lg: 'h-14 w-14 sm:h-16 sm:w-16 rounded-xl',
+    xl: 'h-20 w-20 sm:h-24 sm:w-24 rounded-2xl'
   }[size];
 
-  if (variant === 'maroon-badge') {
+  if (!imgFailed) {
     return (
-      <div className={`inline-flex flex-col items-center select-none ${className}`}>
-        <div className={`relative ${dimensions.px} bg-[#33151A] flex flex-col items-center justify-center border-2 border-[#C5A06B] shadow-sm transition-all duration-300 hover:border-[#D4B07B]`}>
-          <span className={`font-serif-display font-semibold ${dimensions.textMain} text-[#C5A06B] tracking-widest leading-tight`}>
-            M.A.D
-          </span>
-          <span className={`font-sans font-medium ${dimensions.textSub} text-[#F7F2EC] tracking-[0.28em] uppercase opacity-95`}>
-            STUDIO
-          </span>
-        </div>
+      <div
+        className={`inline-flex items-center justify-center select-none shrink-0 overflow-hidden border border-[#C5A06B]/45 bg-[#330C12] shadow-[0_2px_12px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-[1.03] hover:border-[#C5A06B] ${sizeClasses} ${className}`}
+      >
+        <img
+          src={OFFICIAL_LOGO_URL}
+          alt="M.A.D Studio"
+          referrerPolicy="no-referrer"
+          onError={() => setImgFailed(true)}
+          className="w-full h-full object-cover object-center scale-[1.06]"
+        />
       </div>
     );
   }
 
-  const borderClass = {
-    dark: 'border-[#C5A06B] bg-[#33151A] hover:border-[#D4B07B]',
-    maroon: 'border-[#C5A06B] bg-[#48232B] hover:border-[#D4B07B]',
-    gold: 'border-[#C5A06B] bg-[#33151A] hover:border-[#D4B07B]',
-    cream: 'border-[#F7F2EC]/80 bg-[#3E1D23] hover:border-[#F7F2EC]'
-  }[variant];
-
-  const mainColor = {
-    dark: 'text-[#C5A06B]',
-    maroon: 'text-[#C5A06B]',
-    gold: 'text-[#C5A06B]',
-    cream: 'text-[#F7F2EC]'
-  }[variant];
-
-  const subColor = {
-    dark: 'text-[#D8C7B5]',
-    maroon: 'text-[#D8C7B5]',
-    gold: 'text-[#F7F2EC]/90',
-    cream: 'text-[#F7F2EC]/90'
-  }[variant];
-
+  // Vector fallback matching the official bracketed M.A.D STUDIO logo mark
   return (
-    <div className={`inline-flex flex-col items-center select-none ${className}`}>
-      <div className={`relative ${dimensions.px} flex flex-col items-center justify-center border ${borderClass} transition-all duration-300 shadow-xs`}>
-        <span className={`font-serif-display font-semibold ${dimensions.textMain} ${mainColor} tracking-widest leading-tight`}>
+    <div
+      className={`inline-flex items-center justify-center select-none shrink-0 overflow-hidden border border-[#C5A06B]/45 bg-[#330C12] shadow-sm ${sizeClasses} ${className}`}
+    >
+      <svg viewBox="0 0 120 120" className="w-full h-full p-1.5" fill="none">
+        {/* Top Bracket */}
+        <path
+          d="M 18 34 L 18 24 Q 18 14 28 14 L 92 14 Q 102 14 102 24 L 102 34"
+          stroke="#D4A66A"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+        {/* M.A.D */}
+        <text
+          x="60"
+          y="62"
+          textAnchor="middle"
+          fill="#D4A66A"
+          fontFamily="sans-serif"
+          fontWeight="700"
+          fontSize="28"
+          letterSpacing="2"
+        >
           M.A.D
-        </span>
-        <span className={`font-sans font-medium ${dimensions.textSub} ${subColor} tracking-[0.28em] uppercase`}>
+        </text>
+        {/* STUDIO */}
+        <text
+          x="60"
+          y="83"
+          textAnchor="middle"
+          fill="#D4A66A"
+          fontFamily="sans-serif"
+          fontWeight="600"
+          fontSize="16"
+          letterSpacing="3.5"
+        >
           STUDIO
-        </span>
-      </div>
+        </text>
+        {/* Bottom Bracket */}
+        <path
+          d="M 18 86 L 18 96 Q 18 106 28 106 L 92 106 Q 102 106 102 96 L 102 86"
+          stroke="#D4A66A"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+      </svg>
     </div>
   );
 };

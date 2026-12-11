@@ -9,6 +9,7 @@ import { ServicesSection } from './sections/ServicesSection';
 import { PresenceSection } from './sections/PresenceSection';
 import { ReviewsSection } from './sections/ReviewsSection';
 import { StudioSection } from './sections/StudioSection';
+import { FaqSection } from './sections/FaqSection';
 import { ContactSection } from './sections/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectDossierModal } from './components/ProjectDossierModal';
@@ -45,6 +46,16 @@ export function App() {
 
     checkHashOrQuery();
     window.addEventListener('hashchange', checkHashOrQuery);
+
+    // Sync canonical and og:url dynamically to the live origin
+    try {
+      const currentUrl = window.location.origin + window.location.pathname;
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute('href', currentUrl);
+      const ogUrl = document.querySelector('meta[property="og:url"]');
+      if (ogUrl) ogUrl.setAttribute('content', currentUrl);
+    } catch {}
+
     return () => window.removeEventListener('hashchange', checkHashOrQuery);
   }, []);
 
@@ -108,7 +119,10 @@ export function App() {
         {/* 07: Studio Leadership & Team */}
         <StudioSection />
 
-        {/* 07: Contact & Discovery Consultation */}
+        {/* 08: Architecture & Interior Design FAQ */}
+        <FaqSection />
+
+        {/* 09: Contact & Discovery Consultation */}
         <ContactSection
           onOpenConsultation={() => setIsConsultationOpen(true)}
         />

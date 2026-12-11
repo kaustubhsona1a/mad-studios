@@ -41,8 +41,8 @@ export const AboutSection: React.FC = () => {
             </h2>
           </div>
 
-          <p className="font-sans text-xs sm:text-sm text-[#D8C7B5] leading-relaxed font-light max-w-sm">
-            We design homes that feel peaceful, let in fresh air and light, and look beautiful for generations.
+          <p className="font-sans text-xs sm:text-sm text-[#D8C7B5] leading-relaxed font-light max-w-md">
+            From bespoke apartment interiors in Bandra and workspaces in Mumbai to private villas in Lonavala and Goa, we design calm, light-filled spaces built for generations.
           </p>
         </div>
 

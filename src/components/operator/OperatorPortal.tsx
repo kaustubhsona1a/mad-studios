@@ -422,44 +422,46 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
       )}
 
       {/* ========================================================================= */}
-      {/* 1. CLEAN TOP HEADER */}
+      {/* 1. CLEAN TOP HEADER (Mobile & Desktop Optimized) */}
       {/* ========================================================================= */}
-      <header className="h-14 border-b border-white/10 bg-[#1D080D] px-4 sm:px-6 flex items-center justify-between shrink-0">
+      <header className="min-h-14 py-2 sm:py-2.5 border-b border-white/10 bg-[#1D080D] px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0">
         
-        {/* Left: Studio Logo & Title */}
-        <div className="flex items-center space-x-3">
+        {/* Left: Official M.A.D Studio Logo & Title */}
+        <div className="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
           <MadLogo size="sm" variant="gold" />
-          <div className="h-4 w-[1px] bg-white/20" />
-          <span className="font-serif-display text-sm text-white tracking-wider font-semibold uppercase">
+          <div className="h-4 w-[1px] bg-white/20 shrink-0" />
+          <span className="font-serif-display text-xs sm:text-sm text-white tracking-wider font-semibold uppercase truncate">
             Architect Portal
           </span>
         </div>
 
         {/* Right: Bulk Uploader, Return to Website & Exit */}
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
           <button
             onClick={() => {
               setBulkUploaderProjectId(undefined);
               setIsBulkUploaderOpen(true);
             }}
-            className="px-3 py-1 rounded-lg bg-[#C5A06B] hover:bg-[#EBD2AC] text-[#140508] text-xs transition-all flex items-center space-x-1.5 cursor-pointer font-bold uppercase shadow-md"
+            className="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#C5A06B] hover:bg-[#EBD2AC] text-[#140508] text-[11px] sm:text-xs transition-all flex items-center space-x-1.5 cursor-pointer font-bold uppercase shadow-md whitespace-nowrap shrink-0"
             title="Bulk Compress (150-200 KB) & Upload Project Photos"
           >
-            <UploadCloud size={13} />
-            <span>Bulk Photo Uploader (150–200 KB)</span>
+            <UploadCloud size={13} className="shrink-0" />
+            <span className="sm:hidden">Uploader</span>
+            <span className="hidden sm:inline">Bulk Photo Uploader (150–200 KB)</span>
           </button>
 
           <button
             onClick={onClose}
-            className="px-3 py-1 rounded-lg border border-white/15 hover:border-[#C5A06B] text-xs text-[#D8C7B5] hover:text-white transition-all flex items-center space-x-1"
+            className="p-1.5 sm:px-3 sm:py-1.5 rounded-lg border border-white/15 hover:border-[#C5A06B] text-xs text-[#D8C7B5] hover:text-white transition-all flex items-center space-x-1 shrink-0 cursor-pointer"
+            title="View Website"
           >
-            <ExternalLink size={12} />
-            <span className="hidden sm:inline">View Website</span>
+            <ExternalLink size={13} />
+            <span className="hidden md:inline">View Website</span>
           </button>
 
           <button
             onClick={onLogout}
-            className="p-1.5 rounded-lg border border-white/15 text-[#D8C7B5] hover:text-white transition-colors"
+            className="p-1.5 rounded-lg border border-white/15 text-[#D8C7B5] hover:text-white transition-colors shrink-0 cursor-pointer"
             title="Log Out"
           >
             <LogOut size={14} />
@@ -470,14 +472,14 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
       {/* ========================================================================= */}
       {/* 2. MAIN TABS (Website Works, Ongoing Projects, Archives, BOQ, Bills, Leads) */}
       {/* ========================================================================= */}
-      <div className="border-b border-white/10 bg-[#19060A] px-4 sm:px-6 flex items-center justify-between overflow-x-auto no-scrollbar shrink-0 text-xs">
-        <div className="flex items-center space-x-1">
+      <div className="border-b border-white/10 bg-[#19060A] px-3 sm:px-6 flex items-center justify-between overflow-x-auto no-scrollbar shrink-0 text-[11px] sm:text-xs">
+        <div className="flex items-center space-x-1 min-w-max">
           <button
             onClick={() => {
               setActiveTab('website');
               setSelectedOngoingProjectId(null);
             }}
-            className={`px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
+            className={`px-3 sm:px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
               activeTab === 'website'
                 ? 'border-[#C5A06B] text-white font-semibold'
                 : 'border-transparent text-[#D8C7B5] hover:text-white'
@@ -492,7 +494,7 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
               setActiveTab('team');
               setSelectedOngoingProjectId(null);
             }}
-            className={`px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
+            className={`px-3 sm:px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
               activeTab === 'team'
                 ? 'border-[#C5A06B] text-white font-semibold'
                 : 'border-transparent text-[#D8C7B5] hover:text-white'
@@ -507,7 +509,7 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
               setActiveTab('ongoing');
               setSelectedOngoingProjectId(null);
             }}
-            className={`px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
+            className={`px-3 sm:px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
               activeTab === 'ongoing'
                 ? 'border-[#C5A06B] text-white font-semibold'
                 : 'border-transparent text-[#D8C7B5] hover:text-white'
@@ -522,7 +524,7 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
               setActiveTab('archives');
               setSelectedOngoingProjectId(null);
             }}
-            className={`px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
+            className={`px-3 sm:px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
               activeTab === 'archives'
                 ? 'border-[#C5A06B] text-white font-semibold'
                 : 'border-transparent text-[#D8C7B5] hover:text-white'
@@ -534,7 +536,7 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
 
           <button
             onClick={() => setActiveTab('boq')}
-            className={`px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
+            className={`px-3 sm:px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
               activeTab === 'boq'
                 ? 'border-[#C5A06B] text-white font-semibold'
                 : 'border-transparent text-[#D8C7B5] hover:text-white'
@@ -546,19 +548,19 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
 
           <button
             onClick={() => setActiveTab('bills')}
-            className={`px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
+            className={`px-3 sm:px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
               activeTab === 'bills'
                 ? 'border-[#C5A06B] text-white font-semibold'
                 : 'border-transparent text-[#D8C7B5] hover:text-white'
             }`}
           >
             <Receipt size={13} className={activeTab === 'bills' ? 'text-[#C5A06B]' : 'text-[#D8C7B5]/60'} />
-            <span>Invoices & Bills ({bills.length})</span>
+            <span>Invoices &amp; Bills ({bills.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('inquiries')}
-            className={`px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
+            className={`px-3 sm:px-3.5 py-2.5 font-medium border-b-2 transition-all cursor-pointer whitespace-nowrap flex items-center space-x-1.5 ${
               activeTab === 'inquiries'
                 ? 'border-[#C5A06B] text-white font-semibold'
                 : 'border-transparent text-[#D8C7B5] hover:text-white'
@@ -569,8 +571,8 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
           </button>
         </div>
 
-        {/* Quick Add Button depending on Tab */}
-        <div className="shrink-0 pl-2">
+        {/* Quick Add Button on XL Desktop depending on Tab */}
+        <div className="hidden xl:block shrink-0 pl-2">
           {activeTab === 'website' && (
             <button
               onClick={() => setIsUploadWebsiteModalOpen(true)}
@@ -624,23 +626,23 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                   <button
                     onClick={() => {
                       setBulkUploaderProjectId(undefined);
                       setIsBulkUploaderOpen(true);
                     }}
-                    className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#C5A06B] via-[#EBD2AC] to-[#C5A06B] text-[#140508] text-xs font-bold uppercase flex items-center space-x-1.5 cursor-pointer shadow-lg hover:brightness-110 transition-all"
+                    className="px-3.5 py-2.5 sm:py-2 rounded-lg bg-gradient-to-r from-[#C5A06B] via-[#EBD2AC] to-[#C5A06B] text-[#140508] text-xs font-bold uppercase flex items-center justify-center space-x-1.5 cursor-pointer shadow-lg hover:brightness-110 transition-all"
                   >
-                    <UploadCloud size={14} />
-                    <span>Bulk Photo Uploader (150–200 KB)</span>
+                    <UploadCloud size={14} className="shrink-0" />
+                    <span>Bulk Photo Uploader</span>
                   </button>
 
                   <button
                     onClick={() => setIsUploadWebsiteModalOpen(true)}
-                    className="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs font-semibold uppercase flex items-center space-x-1.5 cursor-pointer"
+                    className="px-3.5 py-2.5 sm:py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs font-semibold uppercase flex items-center justify-center space-x-1.5 cursor-pointer"
                   >
-                    <Plus size={14} />
+                    <Plus size={14} className="shrink-0" />
                     <span>New Project</span>
                   </button>
                 </div>
@@ -686,26 +688,26 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
                       </div>
                     </div>
 
-                    {/* Footer Actions */}
-                    <div className="p-4 pt-2 border-t border-white/5 flex items-center justify-between text-xs">
-                      <span className="text-[11px] text-[#D8C7B5]/70">
+                    {/* Footer Actions (Responsive on Mobile & Desktop) */}
+                    <div className="p-3.5 sm:p-4 pt-2.5 border-t border-white/5 flex flex-col xs:flex-row xs:items-center justify-between gap-2.5 text-xs">
+                      <span className="text-[11px] text-[#D8C7B5]/70 font-medium">
                         #{proj.catalogIndex || idx + 1} · {getProjectGallery(proj.id, proj).length} Photos
                       </span>
-                      <div className="flex items-center space-x-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <button
                           onClick={() => {
                             setBulkUploaderProjectId(proj.id);
                             setIsBulkUploaderOpen(true);
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-[#C5A06B] hover:bg-[#EBD2AC] text-[#140508] text-xs font-bold flex items-center space-x-1 transition-colors cursor-pointer"
+                          className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#C5A06B] hover:bg-[#EBD2AC] text-[#140508] text-xs font-bold flex items-center space-x-1 transition-colors cursor-pointer"
                           title="Bulk Compress (150-200 KB) & Upload Photos for this Project"
                         >
                           <UploadCloud size={12} />
-                          <span>Bulk Upload</span>
+                          <span>Upload</span>
                         </button>
                         <button
                           onClick={() => setManagingPhotosProject(proj)}
-                          className="px-2.5 py-1 rounded-lg bg-[#C5A06B]/15 hover:bg-[#C5A06B] text-[#EBD2AC] hover:text-[#140508] border border-[#C5A06B]/30 text-xs font-semibold flex items-center space-x-1 transition-colors cursor-pointer"
+                          className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#C5A06B]/15 hover:bg-[#C5A06B] text-[#EBD2AC] hover:text-[#140508] border border-[#C5A06B]/30 text-xs font-semibold flex items-center space-x-1 transition-colors cursor-pointer"
                           title="Manage Existing Project Photos"
                         >
                           <Camera size={12} />
@@ -713,14 +715,14 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
                         </button>
                         <button
                           onClick={() => setEditingWebsiteProject(proj)}
-                          className="px-2 py-1 rounded-lg bg-white/10 hover:bg-[#C5A06B] hover:text-[#140508] text-white text-xs font-semibold flex items-center space-x-1 transition-colors cursor-pointer"
+                          className="p-1.5 sm:px-2 sm:py-1 rounded-lg bg-white/10 hover:bg-[#C5A06B] hover:text-[#140508] text-white text-xs font-semibold flex items-center space-x-1 transition-colors cursor-pointer"
                           title="Edit Project Details for Website"
                         >
                           <Edit3 size={12} />
                         </button>
                         <button
                           onClick={() => handleDeleteWebsiteProject(proj.id)}
-                          className="text-[#D8C7B5]/60 hover:text-red-300 p-1.5 transition-colors rounded-lg hover:bg-white/5"
+                          className="text-[#D8C7B5]/60 hover:text-red-300 p-1.5 transition-colors rounded-lg hover:bg-white/5 cursor-pointer"
                           title="Remove from Website"
                         >
                           <Trash2 size={13} />
@@ -737,63 +739,63 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
           {/* TAB: STUDIO TEAM & FOUNDER (Edit Muddassir Haque & Lead Architects) */}
           {/* ===================================================================== */}
           {activeTab === 'team' && (
-            <div className="space-y-8">
+            <div className="space-y-6 sm:space-y-8">
               {/* Header Bar */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
                 <div>
-                  <h2 className="font-serif-display text-xl text-white font-semibold uppercase">
+                  <h2 className="font-serif-display text-lg sm:text-xl text-white font-semibold uppercase leading-snug">
                     Studio Team &amp; Founder Management
                   </h2>
-                  <p className="text-xs text-[#D8C7B5] font-light mt-0.5">
+                  <p className="text-xs text-[#D8C7B5] font-light mt-1">
                     Live editor for Muddassir Haque profile, discipline leads, portraits, credentials, and practice statistics visible on the website.
                   </p>
                 </div>
 
-                <div className="flex items-center space-x-2">
+                <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto shrink-0">
                   <button
                     onClick={handleResetTeamToDefault}
-                    className="px-3 py-1.5 rounded-lg border border-white/20 hover:border-white/40 text-xs text-[#D8C7B5] hover:text-white transition-all flex items-center space-x-1.5 cursor-pointer"
+                    className="px-3 py-2 sm:py-1.5 rounded-lg border border-white/20 hover:border-white/40 text-xs text-[#D8C7B5] hover:text-white transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
                     title="Reset to initial studio data"
                   >
-                    <RefreshCw size={12} />
+                    <RefreshCw size={12} className="shrink-0" />
                     <span>Reset Defaults</span>
                   </button>
 
                   <button
                     onClick={() => setIsNewTeamMemberModalOpen(true)}
-                    className="px-3.5 py-1.5 rounded-lg bg-[#C5A06B] text-[#140508] text-xs font-bold uppercase flex items-center space-x-1.5 cursor-pointer hover:bg-[#d6b07a] transition-all"
+                    className="px-3.5 py-2 sm:py-1.5 rounded-lg bg-[#C5A06B] text-[#140508] text-xs font-bold uppercase flex items-center justify-center space-x-1.5 cursor-pointer hover:bg-[#d6b07a] transition-all"
                   >
-                    <UserPlus size={13} />
+                    <UserPlus size={13} className="shrink-0" />
                     <span>Add Member</span>
                   </button>
                 </div>
               </div>
 
               {/* SECTION 1: FOUNDER & PRINCIPAL ARCHITECT */}
-              <div className="rounded-2xl border border-[#C5A06B]/30 bg-white/[0.02] p-5 sm:p-7 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
-                  <div className="flex items-center space-x-2.5">
-                    <span className="px-2 py-0.5 rounded-full bg-[#C5A06B]/20 text-[#EBD2AC] text-[10px] font-bold uppercase tracking-wider border border-[#C5A06B]/40">
+              <div className="rounded-2xl border border-[#C5A06B]/30 bg-white/[0.02] p-4 sm:p-7 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5">
+                    <span className="self-start px-2.5 py-0.5 rounded-full bg-[#C5A06B]/20 text-[#EBD2AC] text-[10px] font-bold uppercase tracking-wider border border-[#C5A06B]/40 whitespace-nowrap">
                       LEAD ARCHITECT
                     </span>
-                    <h3 className="font-serif-display text-lg text-white uppercase font-medium">
+                    <h3 className="font-serif-display text-base sm:text-lg text-white uppercase font-medium">
                       Founder Profile · {founderData.name}
                     </h3>
                   </div>
 
                   <button
                     onClick={() => setIsEditFounderModalOpen(true)}
-                    className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-[#C5A06B] hover:text-[#140508] text-white text-xs font-semibold uppercase flex items-center space-x-1.5 transition-all cursor-pointer border border-white/20 self-start sm:self-auto"
+                    className="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 rounded-lg bg-[#C5A06B] sm:bg-white/10 hover:bg-[#C5A06B] text-[#140508] sm:text-white hover:text-[#140508] text-xs font-bold sm:font-semibold uppercase flex items-center justify-center space-x-1.5 transition-all cursor-pointer border border-[#C5A06B]/40 sm:border-white/20"
                   >
-                    <Edit3 size={13} />
+                    <Edit3 size={13} className="shrink-0" />
                     <span>Edit Muddassir's Profile &amp; Photo</span>
                   </button>
                 </div>
 
                 {/* Founder Current Overview Card */}
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 items-center">
                   <div className="md:col-span-4 lg:col-span-3">
-                    <div className="relative aspect-[3/4] rounded-xl overflow-hidden border border-white/20 bg-black/40 shadow-lg group">
+                    <div className="relative max-w-[240px] sm:max-w-none mx-auto aspect-[4/5] sm:aspect-[3/4] rounded-xl overflow-hidden border border-white/20 bg-black/40 shadow-lg group">
                       <img
                         src={founderData.image}
                         alt={founderData.name}
@@ -804,6 +806,13 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
                         className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white text-xs font-semibold space-y-1 transition-opacity cursor-pointer"
                       >
                         <Camera size={20} className="text-[#C5A06B]" />
+                        <span>Change Photo</span>
+                      </button>
+                      <button
+                        onClick={() => setIsEditFounderModalOpen(true)}
+                        className="md:hidden absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/75 border border-[#C5A06B]/50 text-[#EBD2AC] text-[10px] font-semibold flex items-center space-x-1"
+                      >
+                        <Camera size={11} className="text-[#C5A06B]" />
                         <span>Change Photo</span>
                       </button>
                     </div>
@@ -1096,19 +1105,19 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
             <div className="space-y-5">
               
               {/* Back to all ongoing projects */}
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-white/10">
                 <button
                   onClick={() => setSelectedOngoingProjectId(null)}
-                  className="text-xs text-[#C5A06B] hover:text-white flex items-center space-x-1 cursor-pointer"
+                  className="text-xs text-[#C5A06B] hover:text-white flex items-center space-x-1 cursor-pointer self-start"
                 >
                   <ArrowLeft size={14} />
                   <span>Back to All Ongoing Projects</span>
                 </button>
 
-                <div className="flex items-center space-x-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => setEditingOngoingProject(currentOngoingProject)}
-                    className="px-2.5 py-1 rounded border border-white/15 hover:border-[#C5A06B] text-xs text-[#D8C7B5] hover:text-white flex items-center space-x-1 cursor-pointer"
+                    className="px-2.5 py-1.5 sm:py-1 rounded border border-white/15 hover:border-[#C5A06B] text-xs text-[#D8C7B5] hover:text-white flex items-center space-x-1 cursor-pointer"
                     title="Edit Project Details"
                   >
                     <Edit3 size={12} />
@@ -1119,7 +1128,7 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
                     href={`https://wa.me/${currentOngoingProject.clientPhone.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi ${currentOngoingProject.clientName}, regarding ${currentOngoingProject.projectTitle}...`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-2.5 py-1 rounded bg-[#25D366]/15 text-[#25D366] text-xs font-medium flex items-center space-x-1"
+                    className="px-2.5 py-1.5 sm:py-1 rounded bg-[#25D366]/15 text-[#25D366] text-xs font-medium flex items-center space-x-1"
                   >
                     <MessageCircle size={12} />
                     <span>WhatsApp Client</span>
@@ -1127,7 +1136,7 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
 
                   <button
                     onClick={() => handleArchiveProject(currentOngoingProject.id)}
-                    className="px-2.5 py-1 rounded border border-white/15 text-xs text-[#D8C7B5] hover:text-white"
+                    className="px-2.5 py-1.5 sm:py-1 rounded border border-white/15 text-xs text-[#D8C7B5] hover:text-white cursor-pointer"
                   >
                     Archive
                   </button>
@@ -1409,11 +1418,11 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
           )}
 
           {/* ===================================================================== */}
-          {/* TAB 4: BOQ SPREADSHEET TABLE */}
+          {/* TAB 4: BOQ SPREADSHEET TABLE (Mobile Cards + Desktop Table) */}
           {/* ===================================================================== */}
           {activeTab === 'boq' && (
             <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-white/10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
                 <div>
                   <h3 className="font-serif-display text-lg text-white font-semibold">
                     Bill of Quantities (BOQ)
@@ -1423,11 +1432,11 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                   <select
                     value={boqTradeFilter}
                     onChange={(e) => setBoqTradeFilter(e.target.value)}
-                    className="bg-[#240C11] border border-white/20 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none"
+                    className="bg-[#240C11] border border-white/20 rounded-lg px-2.5 py-2 sm:py-1.5 text-xs text-white outline-none w-full sm:w-auto"
                   >
                     <option value="all">All Trades</option>
                     <option value="Civil & Masonry">Civil & Masonry</option>
@@ -1442,12 +1451,12 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
                     value={boqSearchQuery}
                     onChange={(e) => setBoqSearchQuery(e.target.value)}
                     placeholder="Search specification..."
-                    className="bg-[#240C11] border border-white/20 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none w-36 sm:w-44"
+                    className="bg-[#240C11] border border-white/20 rounded-lg px-2.5 py-2 sm:py-1.5 text-xs text-white outline-none w-full sm:w-44"
                   />
 
                   <button
                     onClick={() => setIsNewBOQModalOpen(true)}
-                    className="px-3 py-1.5 rounded-lg bg-[#C5A06B] text-[#140508] text-xs font-bold uppercase flex items-center space-x-1"
+                    className="xs:col-span-2 px-3 py-2 sm:py-1.5 rounded-lg bg-[#C5A06B] text-[#140508] text-xs font-bold uppercase flex items-center justify-center space-x-1 cursor-pointer"
                   >
                     <Plus size={13} />
                     <span>Add Item</span>
@@ -1455,8 +1464,43 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
                 </div>
               </div>
 
-              {/* Table */}
-              <div className="border border-white/10 rounded-xl overflow-hidden bg-white/[0.01]">
+              {/* Mobile BOQ Cards */}
+              <div className="md:hidden space-y-3">
+                {boqs
+                  .filter(b => (boqTradeFilter === 'all' || b.tradeCategory === boqTradeFilter) && (!boqSearchQuery || b.description.toLowerCase().includes(boqSearchQuery.toLowerCase())))
+                  .map(item => (
+                    <div key={item.id} className="p-4 rounded-xl border border-white/10 bg-white/[0.02] space-y-2.5 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center space-x-2">
+                          <span className="font-mono font-bold text-[#C5A06B]">{item.itemCode}</span>
+                          <span className="text-[11px] text-[#EBD2AC] px-2 py-0.5 rounded bg-white/5 border border-white/10">
+                            {item.tradeCategory}
+                          </span>
+                        </div>
+                        <span className={`px-2 py-0.5 rounded text-[10px] uppercase font-semibold ${
+                          item.approvedByClient ? 'text-green-300 bg-green-950/40' : 'text-[#D8C7B5] bg-white/5'
+                        }`}>
+                          {item.approvedByClient ? 'Approved' : 'Pending'}
+                        </span>
+                      </div>
+
+                      <p className="text-[#F7F2EC] font-light leading-relaxed">{item.description}</p>
+
+                      <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#D8C7B5]">
+                        <span>Qty: <strong className="text-white">{item.quantity} {item.unit}</strong> × {formatINR(item.estimatedRate)}</span>
+                        <span className="text-[#EBD2AC] font-semibold">Total: {formatINR(item.totalActualCost)}</span>
+                      </div>
+                      {item.contractor && (
+                        <div className="text-[11px] text-[#D8C7B5]/70">
+                          Contractor: {item.contractor}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+              </div>
+
+              {/* Desktop BOQ Table */}
+              <div className="hidden md:block border border-white/10 rounded-xl overflow-x-auto bg-white/[0.01]">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#200A0E] text-[#C5A06B] uppercase text-[10px] border-b border-white/10">
                     <tr>
@@ -1498,14 +1542,14 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
           )}
 
           {/* ===================================================================== */}
-          {/* TAB 5: BILLS & WHATSAPP INVOICES */}
+          {/* TAB 5: BILLS & WHATSAPP INVOICES (Mobile Cards + Desktop Table) */}
           {/* ===================================================================== */}
           {activeTab === 'bills' && (
             <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-white/10">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
                 <div>
                   <h3 className="font-serif-display text-lg text-white font-semibold">
-                    Fee Bills & Invoices
+                    Fee Bills &amp; Invoices
                   </h3>
                   <p className="text-xs text-[#D8C7B5]">
                     Architectural milestone billing and WhatsApp remittance dispatch.
@@ -1514,20 +1558,59 @@ export const OperatorPortal: React.FC<OperatorPortalProps> = ({
 
                 <button
                   onClick={() => setIsNewBillModalOpen(true)}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#C5A06B] text-[#140508] text-xs font-bold uppercase flex items-center space-x-1"
+                  className="w-full sm:w-auto px-3.5 py-2 sm:py-1.5 rounded-lg bg-[#C5A06B] text-[#140508] text-xs font-bold uppercase flex items-center justify-center space-x-1 cursor-pointer"
                 >
                   <Plus size={13} />
                   <span>Create Bill</span>
                 </button>
               </div>
 
-              {/* Table */}
-              <div className="border border-white/10 rounded-xl overflow-hidden bg-white/[0.01]">
+              {/* Mobile Invoices Cards */}
+              <div className="md:hidden space-y-3">
+                {bills.map(bill => (
+                  <div key={bill.id} className="p-4 rounded-xl border border-white/10 bg-white/[0.02] space-y-3 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="font-mono font-bold text-[#C5A06B] block">{bill.billNumber}</span>
+                        <strong className="text-white text-sm font-serif-display block mt-0.5">{bill.projectTitle}</strong>
+                        <span className="text-[11px] text-[#D8C7B5]">{bill.clientName}</span>
+                      </div>
+                      <button
+                        onClick={() => handleToggleBillStatus(bill.id)}
+                        className={`px-2.5 py-1 rounded text-[10px] uppercase font-semibold cursor-pointer ${
+                          bill.status === 'paid' ? 'bg-green-950/60 text-green-300 border border-green-500/30' : 'bg-amber-950/60 text-amber-300 border border-amber-500/30'
+                        }`}
+                      >
+                        {bill.status}
+                      </button>
+                    </div>
+
+                    <p className="text-[#D8C7B5] font-light">{bill.milestoneTitle}</p>
+
+                    <div className="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+                      <div>
+                        <span className="text-[10px] text-[#D8C7B5] block">Total (incl. 18% GST) · Due {bill.dueDate}</span>
+                        <span className="text-sm font-serif-display text-[#EBD2AC] font-semibold">{formatINR(bill.totalAmount)}</span>
+                      </div>
+                      <button
+                        onClick={() => setSelectedInvoiceForWhatsApp(bill)}
+                        className="px-3 py-1.5 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#25D366] text-xs font-semibold flex items-center space-x-1.5 cursor-pointer"
+                      >
+                        <MessageCircle size={12} />
+                        <span>Send WhatsApp</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden md:block border border-white/10 rounded-xl overflow-x-auto bg-white/[0.01]">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-[#200A0E] text-[#C5A06B] uppercase text-[10px] border-b border-white/10">
                     <tr>
                       <th className="py-2.5 px-3">Invoice No</th>
-                      <th className="py-2.5 px-3">Project & Client</th>
+                      <th className="py-2.5 px-3">Project &amp; Client</th>
                       <th className="py-2.5 px-3">Milestone Deliverable</th>
                       <th className="py-2.5 px-3 text-right">Base Fee</th>
                       <th className="py-2.5 px-3 text-right">Total (18% GST)</th>
